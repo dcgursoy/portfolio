@@ -675,6 +675,25 @@ window.SITE = {
    }
   },
   {
+   "slug": "wireless-ecg-monitor",
+   "title": "Wireless ECG monitor",
+   "card": "A breadboard ECG amplifier streams the heartbeat over Bluetooth to a Python script that measures heart rate. Course final project at Penn.",
+   "category": "FPGA and hardware",
+   "kind": "Hardware build",
+   "dates": "Fall 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "image",
+    "src": "media/p/wireless-ecg-monitor/breadboard-1200-card.webp",
+    "alt": "Two breadboards on a lab bench, one holding the amplifier chips and the battery powered Feather, with the second Feather connected by USB beside them."
+   },
+   "stat": {
+    "value": "60.7 dB",
+    "label": "measured gain of about 1090 V/V against a 60 dB target"
+   }
+  },
+  {
    "slug": "freertos-can-node",
    "title": "FreeRTOS battery-module CAN node, simulated",
    "card": "A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.",

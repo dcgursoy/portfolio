@@ -304,16 +304,16 @@ export const PY_INT_MAX_STR_DIGITS = 4300;
 
 // Knowledge.idf() as server.py computes it for this knowledge text: IDF_BY_COUNT[n] is the value for a
 // word found in n of its IDF_SECTIONS sections.
-export const IDF_SECTIONS = 36;
+export const IDF_SECTIONS = 37;
 export const IDF_BY_COUNT: readonly number[] = [
-  4.290459441148391, 3.6109179126442243, 2.9444389791664403, 2.5649493574615367, 2.302585092994046,
-  2.1041341542702074, 1.9459101490553132, 1.8152899666382492, 1.7047480922384253, 1.6094379124341003,
-  1.5260563034950492, 1.4522523289116882, 1.3862943611198906, 1.32687094064909, 1.2729656758128876,
-  1.2237754316221157, 1.1786549963416462, 1.1370785694959058, 1.0986122886681098, 1.0628942060660302,
-  1.0296194171811581, 0.9985288301111273, 0.9694005571881036, 0.9420432279765697, 0.9162907318741551,
-  0.8919980393051105, 0.8690378470236095, 0.8472978603872034, 0.8266785731844679, 0.807091439909163,
-  0.7884573603642703, 0.7707054149058198, 0.7537718023763802, 0.7375989431307791, 0.7221347174331975,
-  0.7073318155519017, 0.6931471805599453,
+  4.31748811353631, 3.6375861597263857, 2.970414465569701, 2.5902671654458267, 2.327277705584417,
+  2.128231705849268, 1.9694406464655074, 1.8382794848629478, 1.7272209480904839, 1.6314168191528755,
+  1.547562508716013, 1.4733057381095203, 1.4069136483226266, 1.3470736479666094, 1.292768303109067,
+  1.2431935174792172, 1.1977031913123406, 1.1557707025080584, 1.1169614273363062, 1.080912711568709,
+  1.0473189942805592, 1.0159205728229963, 0.9864949905474035, 0.958850346292951, 0.9328200338253657,
+  0.9082585601768908, 0.8850381883700508, 0.8630462173553427, 0.8421827597204331, 0.8223589120399516,
+  0.8034952377288107, 0.7855205006909604, 0.7683706017975328, 0.7519876805828787, 0.7363193524251539,
+  0.7213180575266416, 0.706940502692281, 0.6931471805599453,
 ];
 
 // the site this export was made from
@@ -338,6 +338,7 @@ export const PROJECT_PAGES: ReadonlySet<string> = new Set([
   "/projects/quadruped-rl.html",
   "/projects/quotedesk.html",
   "/projects/systolic-mnist.html",
+  "/projects/wireless-ecg-monitor.html",
 ]);
 
 /** SYSTEM_INSTRUCTION from server.py. */
@@ -532,7 +533,7 @@ export const KNOWLEDGE_MD: string = [
   "",
   "## Projects",
   "",
-  "There are 17 projects. Each has a page at /projects/<slug>.html.",
+  "There are 18 projects. Each has a page at /projects/<slug>.html.",
   "",
   "### Autonomous tunnel boring machine controls",
   "",
@@ -579,6 +580,28 @@ export const KNOWLEDGE_MD: string = [
   "Results: In simulation, the selected policy walked at 1.90 m/s with no falls in 20 clean episodes of 20 s. Each push is a horizontal force on the trunk for 0.2 s, mid-walk. At 100 N that shifts the 12.7 kg robot's velocity by about 1.6 m/s. A recovery means the robot is upright 5 s later. Over four directions and 10 trials each, it recovered 40 of 40 at 25, 50 and 75 N. At 100 N it recovered 39 of 40, and at 150 N only 13. At 1x and 2x the modeled sensor noise it had no falls in 20 episodes each. Version 2 fell in all 20 at 2x and recovered 25 of 40 pushes at 100 N. The final run took about 3.5 hours for 11M steps on 8 CPU cores. Its 10M checkpoint beat the last one, 1.90 against 1.49 m/s.",
   "",
   "Limits and next steps: This policy has never run on a real Go1. Training randomizes only sensor noise and pushes: friction, mass and motor dynamics stay fixed, and the ground is flat. The 1x noise level is my estimate. The observation includes trunk linear velocity, which a real robot would have to estimate. It has no heading, so the policy drifts: 2.0 m sideways over 22.9 m in the clip above. Versions 2 and 3 have one full training run each, and each push direction and force has only 10 trials.",
+  "",
+  "### Wireless ECG monitor",
+  "",
+  "- Page: /projects/wireless-ecg-monitor.html",
+  "- Area: FPGA and hardware. Type: Hardware build. When: Fall 2026. Status: Finished. Context: Penn ESE 2150 final project. Role: Team of 2 with a lab partner, amplifier circuit and heart rate code.",
+  "- Built with: Analog signal chain design, Instrumentation amplifiers, Active filters, Embedded firmware, Bluetooth Low Energy, Python signal processing, Oscilloscope based validation",
+  "- Key number: 60.7 dB (measured gain of about 1090 V/V against a 60 dB target)",
+  "- Key number: 3 stages (instrumentation amplifier, 160 Hz low pass filter and drift removal)",
+  "- Key number: 242 S/s (about this many samples per second reach the Python script)",
+  "- Key number: 80.0 BPM (measured heart rate with the ECG simulator set to 80 BPM)",
+  "",
+  "This wireless ECG monitor was the final project for ESE 2150 at Penn in Fall 2026, built with a lab partner. I designed and built a three stage amplifier on a breadboard that lifts the heart signal to about 1090 times its size, and an Adafruit Feather sends it over Bluetooth Low Energy to a computer. My Python code then finds each heartbeat and reports the heart rate. It is a course project, not a medical device.",
+  "",
+  "The problem: The electrical signal of a heartbeat measures only about a millivolt at the skin. The goal was to amplify it enough for an ADC to read. The signal then had to travel wirelessly to a computer that measures the heart rate. The whole circuit had to run on battery power from a single 3.3 V rail, with no negative supply for the amplifiers.",
+  "",
+  "What I built: I designed and built the three stage amplifier on a breadboard. Stage 1 is an AD623 instrumentation amplifier with a gain of about 46 V/V. Stage 2 is a 160 Hz low pass filter with a gain of 23.5, built around a TLV2462 op amp. Stage 3 is a high pass stage that removes baseline drift, so the pass band extends up to 160 Hz. A 3.7 V battery powers an Adafruit Feather nRF52840, and the Feather supplies the 3.3 V rail for the whole circuit. A buffered 1.65 V virtual ground sits in the middle of that rail, so the signal can swing both ways. The Feather on the breadboard samples the amplified signal with its ADC. It streams each sample over the Bluetooth Low Energy UART service to a second Feather. That Feather forwards the data over USB serial to a Python script at about 242 samples per second. I wrote the heart rate detection in Python. A 101 sample median filter removes the baseline, and the code flips the signal when the spikes point down. It finds R peaks with an adaptive threshold and a minimum spacing between peaks, then averages the heart rate over 20 beats.",
+  "",
+  "Results: On the oscilloscope the full amplifier measured a gain of about 1090 V/V, or 60.7 dB, against a 60 dB target. I checked it with an ECG simulator at 60 and 100 BPM. The measured heart rate matched the simulator at the 80.0 BPM, 100.0 BPM and 20.0 BPM settings. We also captured ECG wirelessly with electrodes on a person.",
+  "",
+  "Limits and next steps: This is a course project built on a breadboard, not a medical device. It was tested mostly with an ECG simulator, which gives the same clean beat every time. With electrodes on a person the signal was noisier and less regular. Skin contact, movement and 60 Hz pickup from mains wiring all show up in the trace. That 60 Hz pickup sits inside the pass band. The code reads a fixed number of samples. At 20 BPM only five beats fit in that capture, so that reading averages five beats instead of 20.",
+  "",
+  "The team: I built this project with a lab partner for ESE 2150. I designed and built the amplifier and wrote the heart rate detection code.",
   "",
   "### FreeRTOS battery-module CAN node, simulated",
   "",
