@@ -73,11 +73,13 @@
         <h2 class="h2" id="projects-h">Projects</h2>
         <p class="lead">18 projects. Each has its own page with results and limits.</p>
       </div>
-      <div class="chips filterbar" role="group" aria-label="Filter projects by area">
+      <div class="chips filterbar" role="group" aria-label="Show hardware or software projects">
         <button class="chip" type="button" data-filter="" aria-pressed="true">All <span class="n">18</span></button>
-<button class="chip" type="button" data-filter="Embedded" aria-pressed="false">Embedded <span class="n">3</span></button><button class="chip" type="button" data-filter="Robotics" aria-pressed="false">Robotics <span class="n">4</span></button><button class="chip" type="button" data-filter="FPGA and hardware" aria-pressed="false">FPGA and hardware <span class="n">4</span></button><button class="chip" type="button" data-filter="Controls" aria-pressed="false">Controls <span class="n">3</span></button><button class="chip" type="button" data-filter="Software" aria-pressed="false">Software <span class="n">4</span></button>      </div>
+<button class="chip" type="button" data-filter="Hardware" aria-pressed="false">Hardware <span class="n">11</span></button><button class="chip" type="button" data-filter="Software" aria-pressed="false">Software <span class="n">7</span></button>      </div>
       <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
-      <div class="cards cards--list" id="cards">
+      <div class="pgroup" data-group="Hardware">
+        <h3 class="pgroup__h">Hardware <span class="n">11</span></h3>
+        <div class="cards cards--list">
 <a class="pcard is-wide" href="projects/hyperloop-tbm.html" data-cat="Controls" data-hover-video>
   <div class="pcard__media"><video src="media/p/hyperloop-tbm/cutterhead-test-card.mp4" poster="media/p/hyperloop-tbm/cutterhead-test-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
   <div class="pcard__body">
@@ -86,37 +88,13 @@
   </div>
   <div class="pcard__meta"><span>Hardware build</span><span>Sep 2025 to now</span><span class="status status--wip">In progress</span></div>
 </a>
-<a class="pcard is-wide" href="projects/quadruped-rl.html" data-cat="Robotics" data-hover-video>
-  <div class="pcard__media"><video src="media/p/quadruped-rl/walk-card.mp4" poster="media/p/quadruped-rl/walk-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-  <div class="pcard__body">
-    <h3 class="pcard__title">Simulated quadruped that learns to walk with PPO</h3>
-    <p class="pcard__line">A simulated Unitree Go1 learns to walk from a shaped reward alone. The policy walked at 1.90 m/s and recovered from 39 of 40 pushes of 100 N.</p>
-  </div>
-  <div class="pcard__meta"><span>Simulation</span><span>Jul 2026</span></div>
-</a>
-<a class="pcard" href="projects/wireless-ecg-monitor.html" data-cat="FPGA and hardware">
+<a class="pcard is-wide" href="projects/wireless-ecg-monitor.html" data-cat="FPGA and hardware">
   <div class="pcard__media"><img src="media/p/wireless-ecg-monitor/breadboard-1200-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
   <div class="pcard__body">
     <h3 class="pcard__title">Wireless ECG monitor</h3>
     <p class="pcard__line">A breadboard ECG amplifier streams the heartbeat over Bluetooth to a Python script that measures heart rate. Course final project at Penn.</p>
   </div>
   <div class="pcard__meta"><span>Hardware build</span><span>Fall 2026</span></div>
-</a>
-<a class="pcard" href="projects/freertos-can-node.html" data-cat="Embedded">
-  <div class="pcard__media pcard__media--paper"><img src="media/p/freertos-can-node/fault-timeline-1600-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
-  <div class="pcard__body">
-    <h3 class="pcard__title">FreeRTOS battery-module CAN node, simulated</h3>
-    <p class="pcard__line">A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.</p>
-  </div>
-  <div class="pcard__meta"><span>Simulation</span><span>Nov 2026 to now</span><span class="status status--wip">In progress</span></div>
-</a>
-<a class="pcard" href="projects/panda-pick-place-il.html" data-cat="Robotics" data-hover-video>
-  <div class="pcard__media"><video src="media/p/panda-pick-place-il/env-demo-card.mp4" poster="media/p/panda-pick-place-il/env-demo-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-  <div class="pcard__body">
-    <h3 class="pcard__title">Imitation learning study on a simulated Franka Panda</h3>
-    <p class="pcard__line">Behavior cloning and Diffusion Policy on a simulated Panda arm, in progress. A SAC baseline scored 0% after 1M steps on each of 3 seeds.</p>
-  </div>
-  <div class="pcard__meta"><span>Simulation</span><span>Oct 2026 to now</span><span class="status status--wip">In progress</span></div>
 </a>
 <a class="pcard" href="projects/adapt-emg-board.html" data-cat="FPGA and hardware">
   <div class="pcard__media pcard__media--paper"><img src="media/p/adapt-emg-board/main-board-853-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
@@ -126,13 +104,13 @@
   </div>
   <div class="pcard__meta"><span>Hardware build</span><span>Sep 2025 to now</span><span class="status status--wip">In progress</span></div>
 </a>
-<a class="pcard" href="projects/quotedesk.html" data-cat="Software">
-  <div class="pcard__media pcard__media--paper"><img src="media/p/quotedesk/intake-1600-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+<a class="pcard" href="projects/freertos-can-node.html" data-cat="Embedded">
+  <div class="pcard__media pcard__media--paper"><img src="media/p/freertos-can-node/fault-timeline-1600-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
   <div class="pcard__body">
-    <h3 class="pcard__title">QuoteDesk: a quoting assistant for machine shops</h3>
-    <p class="pcard__line">Team hackathon build. Gemini reads a buyer&#39;s email and PDF drawing into 10 spec fields with quoted evidence, and plain code decides what is missing.</p>
+    <h3 class="pcard__title">FreeRTOS battery-module CAN node, simulated</h3>
+    <p class="pcard__line">A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.</p>
   </div>
-  <div class="pcard__meta"><span>Software</span><span>Oct 2026</span></div>
+  <div class="pcard__meta"><span>Simulation</span><span>Nov 2026 to now</span><span class="status status--wip">In progress</span></div>
 </a>
 <a class="pcard" href="projects/can-ecu-sim.html" data-cat="Embedded" data-hover-video>
   <div class="pcard__media"><video src="media/p/can-ecu-sim/demo-card.mp4" poster="media/p/can-ecu-sim/demo-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
@@ -141,14 +119,6 @@
     <p class="pcard__line">Two simulated Zephyr ECUs trade CRC-protected CAN frames through a gateway that injects faults. 23 of 23 system tests pass, also with a Rust sensor.</p>
   </div>
   <div class="pcard__meta"><span>Simulation</span><span>Oct 2026</span></div>
-</a>
-<a class="pcard" href="projects/mpc-quadrotor.html" data-cat="Controls" data-hover-video>
-  <div class="pcard__media"><video src="media/p/mpc-quadrotor/gauntlet-card.mp4" poster="media/p/mpc-quadrotor/gauntlet-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-  <div class="pcard__body">
-    <h3 class="pcard__title">Nonlinear MPC for a simulated quadrotor</h3>
-    <p class="pcard__line">A simulated quadrotor flies three obstacle courses under nonlinear MPC and under PID. The MPC finished 3 of 3 with no contact, the PID 2 of 3.</p>
-  </div>
-  <div class="pcard__meta"><span>Simulation</span><span>Jul 2026</span></div>
 </a>
 <a class="pcard" href="projects/bms-simulator.html" data-cat="Controls" data-hover-video>
   <div class="pcard__media"><video src="media/p/bms-simulator/dashboard-short-card.mp4" poster="media/p/bms-simulator/dashboard-short-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
@@ -165,14 +135,6 @@
     <p class="pcard__line">A 4×4 systolic array runs INT8 MNIST inference in simulated RTL. All 2,000 logits and 9,600 hidden activations match the golden model.</p>
   </div>
   <div class="pcard__meta"><span>Simulation</span><span>Jul 2026</span></div>
-</a>
-<a class="pcard" href="projects/cartscout.html" data-cat="Software">
-  <div class="pcard__media pcard__media--paper"><img src="media/p/cartscout/hud-trace-emit-packet-1600-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
-  <div class="pcard__body">
-    <h3 class="pcard__title">CartScout: an RL environment for browser shopping agents</h3>
-    <p class="pcard__line">Team hackathon build: a small model browses real retailer pages and returns a cited pick without buying. 22 of 40 held-out tasks scored 0.70 or more.</p>
-  </div>
-  <div class="pcard__meta"><span>Software</span><span>Jun 2026</span></div>
 </a>
 <a class="pcard" href="projects/pennair-flight-controller.html" data-cat="FPGA and hardware">
   <div class="pcard__media"><img src="media/p/pennair-flight-controller/layout-1068-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
@@ -198,6 +160,59 @@
   </div>
   <div class="pcard__meta"><span>Hardware build</span><span>Jun to Aug 2025</span></div>
 </a>
+<a class="pcard" href="projects/autonomous-racecar.html" data-cat="Robotics">
+  <div class="pcard__media"><img src="media/p/autonomous-racecar/car-1262-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+  <div class="pcard__body">
+    <h3 class="pcard__title">Autonomous racecar for the MIT Beaver Works Grand Prix</h3>
+    <p class="pcard__line">A scale-model car that drives a 9-section obstacle course on LIDAR, camera and IMU data. We placed first in our division and third of 11 teams at MIT.</p>
+  </div>
+  <div class="pcard__meta"><span>Hardware build</span><span>Jun to Aug 2023</span></div>
+</a>
+        </div>
+      </div>
+      <div class="pgroup" data-group="Software">
+        <h3 class="pgroup__h">Software <span class="n">7</span></h3>
+        <div class="cards cards--list">
+<a class="pcard is-wide" href="projects/panda-pick-place-il.html" data-cat="Robotics" data-hover-video>
+  <div class="pcard__media"><video src="media/p/panda-pick-place-il/env-demo-card.mp4" poster="media/p/panda-pick-place-il/env-demo-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="pcard__body">
+    <h3 class="pcard__title">Imitation learning study on a simulated Franka Panda</h3>
+    <p class="pcard__line">Behavior cloning and Diffusion Policy on a simulated Panda arm, in progress. A SAC baseline scored 0% after 1M steps on each of 3 seeds.</p>
+  </div>
+  <div class="pcard__meta"><span>Simulation</span><span>Oct 2026 to now</span><span class="status status--wip">In progress</span></div>
+</a>
+<a class="pcard is-wide" href="projects/quotedesk.html" data-cat="Software">
+  <div class="pcard__media pcard__media--paper"><img src="media/p/quotedesk/intake-1600-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+  <div class="pcard__body">
+    <h3 class="pcard__title">QuoteDesk: a quoting assistant for machine shops</h3>
+    <p class="pcard__line">Team hackathon build. Gemini reads a buyer&#39;s email and PDF drawing into 10 spec fields with quoted evidence, and plain code decides what is missing.</p>
+  </div>
+  <div class="pcard__meta"><span>Software</span><span>Oct 2026</span></div>
+</a>
+<a class="pcard" href="projects/mpc-quadrotor.html" data-cat="Controls" data-hover-video>
+  <div class="pcard__media"><video src="media/p/mpc-quadrotor/gauntlet-card.mp4" poster="media/p/mpc-quadrotor/gauntlet-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="pcard__body">
+    <h3 class="pcard__title">Nonlinear MPC for a simulated quadrotor</h3>
+    <p class="pcard__line">A simulated quadrotor flies three obstacle courses under nonlinear MPC and under PID. The MPC finished 3 of 3 with no contact, the PID 2 of 3.</p>
+  </div>
+  <div class="pcard__meta"><span>Simulation</span><span>Jul 2026</span></div>
+</a>
+<a class="pcard" href="projects/quadruped-rl.html" data-cat="Robotics" data-hover-video>
+  <div class="pcard__media"><video src="media/p/quadruped-rl/walk-card.mp4" poster="media/p/quadruped-rl/walk-card-poster.webp" width="640" height="400" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="pcard__body">
+    <h3 class="pcard__title">Simulated quadruped that learns to walk with PPO</h3>
+    <p class="pcard__line">A simulated Unitree Go1 learns to walk from a shaped reward alone. The policy walked at 1.90 m/s and recovered from 39 of 40 pushes of 100 N.</p>
+  </div>
+  <div class="pcard__meta"><span>Simulation</span><span>Jul 2026</span></div>
+</a>
+<a class="pcard" href="projects/cartscout.html" data-cat="Software">
+  <div class="pcard__media pcard__media--paper"><img src="media/p/cartscout/hud-trace-emit-packet-1600-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
+  <div class="pcard__body">
+    <h3 class="pcard__title">CartScout: an RL environment for browser shopping agents</h3>
+    <p class="pcard__line">Team hackathon build: a small model browses real retailer pages and returns a cited pick without buying. 22 of 40 held-out tasks scored 0.70 or more.</p>
+  </div>
+  <div class="pcard__meta"><span>Software</span><span>Jun 2026</span></div>
+</a>
 <a class="pcard" href="projects/expense-tracker.html" data-cat="Software">
   <div class="pcard__media"><div class="pcard__tile"><b>5</b><span>service modules I added, 1,536 lines in total</span></div></div>
   <div class="pcard__body">
@@ -214,14 +229,7 @@
   </div>
   <div class="pcard__meta"><span>Simulation</span><span>Jul 2025</span></div>
 </a>
-<a class="pcard" href="projects/autonomous-racecar.html" data-cat="Robotics">
-  <div class="pcard__media"><img src="media/p/autonomous-racecar/car-1262-card.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>
-  <div class="pcard__body">
-    <h3 class="pcard__title">Autonomous racecar for the MIT Beaver Works Grand Prix</h3>
-    <p class="pcard__line">A scale-model car that drives a 9-section obstacle course on LIDAR, camera and IMU data. We placed first in our division and third of 11 teams at MIT.</p>
-  </div>
-  <div class="pcard__meta"><span>Hardware build</span><span>Jun to Aug 2023</span></div>
-</a>
+        </div>
       </div>
     </section>
 
@@ -531,18 +539,16 @@
 <script src="js/ask.js"></script>
 
 <script>
-/* project filter: one chip pressed at a time. data-n on the grid lets the CSS widen the cards when
-   1, 2 or 4 are left; the count is announced for screen readers. */
+/* project filter: All, Hardware or Software. The count is announced for screen readers. */
 (() => {
-  const cards = document.getElementById('cards'), chips = [...document.querySelectorAll('[data-filter]')];
-  const status = document.getElementById('filter-status'), all = cards.querySelectorAll('.pcard');
-  function apply(cat) {
-    let n = 0;
-    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
-    all.forEach(a => { a.hidden = !!cat && a.dataset.cat !== cat; if (!a.hidden) n++; });
-    cards.classList.toggle('is-filtered', !!cat);
-    if (cat) cards.dataset.n = n; else delete cards.dataset.n;
-    status.textContent = cat ? `${n} of ${all.length} projects shown: ${cat}` : `All ${all.length} projects shown`;
+  const chips = [...document.querySelectorAll('[data-filter]')], groups = [...document.querySelectorAll('.pgroup')];
+  const status = document.getElementById('filter-status');
+  const total = document.querySelectorAll('.pgroup .pcard').length;
+  function apply(g) {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === g)));
+    groups.forEach(x => { x.hidden = !!g && x.dataset.group !== g; });
+    const n = groups.filter(x => !x.hidden).reduce((a, x) => a + x.querySelectorAll('.pcard').length, 0);
+    status.textContent = g ? `${n} of ${total} projects shown: ${g}` : `All ${total} projects shown`;
   }
   chips.forEach(c => c.addEventListener('click', () => apply(c.dataset.filter)));
 })();

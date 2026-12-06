@@ -23,6 +23,8 @@ body { background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px); b
 .opener { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 32px; flex-wrap: wrap; padding-block: 8px 14px; }
 .opener .lead { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.3; color: var(--ink); letter-spacing: -0.01em; max-width: none; }
 .hint { font-size: 14px; color: var(--muted); }
+.sh-group { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 500 18px/1.2 var(--font); }
+.sh-group span { font: 13px/1 var(--mono); color: var(--muted); }
 .opener__ask { flex-basis: 100%; }
 @media (max-width: 720px) {
   .opener__ask .askbar__picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; max-width: 100vw; }
@@ -627,8 +629,9 @@ svg.board { display: block; width: 100%; height: auto; overflow: visible; -webki
     about: () => head(P.name, P.tagline) +
       `<div class="me"><img src="${esc(P.photo.src)}" alt="${esc(P.photo.alt)}" width="96" height="96"><p>${esc(P.intro[0])}</p></div>` +
       (P.intro[1] ? `<div class="said"><p>${esc(P.intro[1])}</p></div>` : '') + facts(P.facts) + links(false),
-    projects: () => head('Projects', `${S.projects.length} projects in firmware, robotics, FPGA design and controls. Each one opens its own page.`) +
-      `<div class="cards">${S.projects.map(pcard).join('')}</div>` +
+    projects: () => head('Projects', `${S.projects.length} projects in hardware and software. Each one opens its own page.`) +
+      ['Hardware', 'Software'].map(g => { const ps = S.projects.filter(p => p.group === g);
+        return ps.length ? `<h3 class="sh-group">${g} <span>${ps.length}</span></h3><div class="cards">${ps.map(pcard).join('')}</div>` : ''; }).join('') +
       `<div class="also"><span>The list view has the same projects with filters.</span><a class="btn btn--sm" href="list.html#projects">Open the list view</a></div>`,
     experience: () => head('Experience', `Internships and research, ${X[X.length - 1].year} to ${X[0].year}.`) +
       `<div class="roles">${X.map(r => `<div class="role" id="xp-${esc(r.id)}">

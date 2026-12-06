@@ -639,6 +639,7 @@ window.SITE = {
    "title": "Autonomous tunnel boring machine controls",
    "card": "PLC logic, three drives and 480 V power for Penn Hyperloop's 1,000-lb boring machine. We placed second at the 2026 Not-a-Boring Competition.",
    "category": "Controls",
+   "group": "Hardware",
    "kind": "Hardware build",
    "dates": "Sep 2025 to now",
    "status": "In progress: 2026 machine competed, 2027 machine in design",
@@ -655,30 +656,11 @@ window.SITE = {
    }
   },
   {
-   "slug": "quadruped-rl",
-   "title": "Simulated quadruped that learns to walk with PPO",
-   "card": "A simulated Unitree Go1 learns to walk from a shaped reward alone. The policy walked at 1.90 m/s and recovered from 39 of 40 pushes of 100 N.",
-   "category": "Robotics",
-   "kind": "Simulation",
-   "dates": "Jul 2026",
-   "status": "Finished",
-   "wip": false,
-   "hero": {
-    "type": "video",
-    "src": "media/p/quadruped-rl/walk-card.mp4",
-    "poster": "media/p/quadruped-rl/walk-card-poster.webp",
-    "alt": "MuJoCo render of a gray Unitree Go1 robot walking across a blue checkered floor while the camera tracks it from the front right."
-   },
-   "stat": {
-    "value": "1.90 m/s",
-    "label": "mean forward speed, with no falls in 20 clean episodes of 20 s"
-   }
-  },
-  {
    "slug": "wireless-ecg-monitor",
    "title": "Wireless ECG monitor",
    "card": "A breadboard ECG amplifier streams the heartbeat over Bluetooth to a Python script that measures heart rate. Course final project at Penn.",
    "category": "FPGA and hardware",
+   "group": "Hardware",
    "kind": "Hardware build",
    "dates": "Fall 2026",
    "status": "Finished",
@@ -694,50 +676,11 @@ window.SITE = {
    }
   },
   {
-   "slug": "freertos-can-node",
-   "title": "FreeRTOS battery-module CAN node, simulated",
-   "card": "A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.",
-   "category": "Embedded",
-   "kind": "Simulation",
-   "dates": "Nov 2026 to now",
-   "status": "In progress: phases 0 to 3 of 8 done",
-   "wip": true,
-   "hero": {
-    "type": "image",
-    "src": "media/p/freertos-can-node/fault-timeline-1600-card.webp",
-    "alt": "Timeline of CAN frames from the node: an overvoltage bit sets and clears, then a hung sensor task ends in a watchdog reset and a restart.",
-    "paper": true
-   },
-   "stat": {
-    "value": "0 to 3 of 8",
-    "label": "phases finished; the A/B bootloader is next"
-   }
-  },
-  {
-   "slug": "panda-pick-place-il",
-   "title": "Imitation learning study on a simulated Franka Panda",
-   "card": "Behavior cloning and Diffusion Policy on a simulated Panda arm, in progress. A SAC baseline scored 0% after 1M steps on each of 3 seeds.",
-   "category": "Robotics",
-   "kind": "Simulation",
-   "dates": "Oct 2026 to now",
-   "status": "In progress: milestones 0 to 6 done, milestone 7 of 8 built, runs not started",
-   "wip": true,
-   "hero": {
-    "type": "video",
-    "src": "media/p/panda-pick-place-il/env-demo-card.mp4",
-    "poster": "media/p/panda-pick-place-il/env-demo-card-poster.webp",
-    "alt": "Simulated Franka Panda arm closing its gripper on a red cube on a checkered table, with a blue bin nearby, shown from a third-person view, the front camera and the wrist camera."
-   },
-   "stat": {
-    "value": "0 / 3",
-    "label": "untuned SAC seeds that solved the task in 1M env steps"
-   }
-  },
-  {
    "slug": "adapt-emg-board",
    "title": "8-channel EMG acquisition system for a prosthetic arm",
    "card": "Eight 24-bit ADS1291 modules on one SPI bus, designed to read muscle signals for a prosthetic arm. A one-channel capture holds 20,000 samples in 10 s.",
    "category": "FPGA and hardware",
+   "group": "Hardware",
    "kind": "Hardware build",
    "dates": "Sep 2025 to now",
    "status": "In progress: EMG has driven the arm, on-board classifier planned",
@@ -754,23 +697,24 @@ window.SITE = {
    }
   },
   {
-   "slug": "quotedesk",
-   "title": "QuoteDesk: a quoting assistant for machine shops",
-   "card": "Team hackathon build. Gemini reads a buyer's email and PDF drawing into 10 spec fields with quoted evidence, and plain code decides what is missing.",
-   "category": "Software",
-   "kind": "Software",
-   "dates": "Oct 2026",
-   "status": "Finished",
-   "wip": false,
+   "slug": "freertos-can-node",
+   "title": "FreeRTOS battery-module CAN node, simulated",
+   "card": "A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.",
+   "category": "Embedded",
+   "group": "Hardware",
+   "kind": "Simulation",
+   "dates": "Nov 2026 to now",
+   "status": "In progress: phases 0 to 3 of 8 done",
+   "wip": true,
    "hero": {
     "type": "image",
-    "src": "media/p/quotedesk/intake-1600-card.webp",
-    "alt": "Screenshot of the QuoteDesk intake page: the buyer's email on the left, a preview of the bracket drawing on the right and a Start quote button.",
+    "src": "media/p/freertos-can-node/fault-timeline-1600-card.webp",
+    "alt": "Timeline of CAN frames from the node: an overvoltage bit sets and clears, then a hung sensor task ends in a watchdog reset and a restart.",
     "paper": true
    },
    "stat": {
-    "value": "10",
-    "label": "spec fields in the schema, each needing quoted evidence"
+    "value": "0 to 3 of 8",
+    "label": "phases finished; the A/B bootloader is next"
    }
   },
   {
@@ -778,6 +722,7 @@ window.SITE = {
    "title": "Simulated two-ECU CAN network on Zephyr",
    "card": "Two simulated Zephyr ECUs trade CRC-protected CAN frames through a gateway that injects faults. 23 of 23 system tests pass, also with a Rust sensor.",
    "category": "Embedded",
+   "group": "Hardware",
    "kind": "Simulation",
    "dates": "Oct 2026",
    "status": "Finished",
@@ -794,30 +739,11 @@ window.SITE = {
    }
   },
   {
-   "slug": "mpc-quadrotor",
-   "title": "Nonlinear MPC for a simulated quadrotor",
-   "card": "A simulated quadrotor flies three obstacle courses under nonlinear MPC and under PID. The MPC finished 3 of 3 with no contact, the PID 2 of 3.",
-   "category": "Controls",
-   "kind": "Simulation",
-   "dates": "Jul 2026",
-   "status": "Finished",
-   "wip": false,
-   "hero": {
-    "type": "video",
-    "src": "media/p/mpc-quadrotor/gauntlet-card.mp4",
-    "poster": "media/p/mpc-quadrotor/gauntlet-card-poster.webp",
-    "alt": "Side-by-side 3D animation of the gauntlet course: the MPC's green predicted path bends around an approaching orange sphere while the PID vehicle still flies straight at it."
-   },
-   "stat": {
-    "value": "3 / 3",
-    "label": "courses the MPC finished with no contact; the PID finished 2 of 3"
-   }
-  },
-  {
    "slug": "bms-simulator",
    "title": "Simulated 48-cell battery management system",
    "card": "A simulated 48-cell pack and its battery management system. From noisy telemetry, an unscented Kalman filter tracked state of charge to 0.44% RMSE.",
    "category": "Controls",
+   "group": "Hardware",
    "kind": "Simulation",
    "dates": "Jul 2026",
    "status": "In progress: phases 1 to 7 of 8 done",
@@ -838,6 +764,7 @@ window.SITE = {
    "title": "Simulated systolic-array MNIST accelerator in SystemVerilog",
    "card": "A 4×4 systolic array runs INT8 MNIST inference in simulated RTL. All 2,000 logits and 9,600 hidden activations match the golden model.",
    "category": "FPGA and hardware",
+   "group": "Hardware",
    "kind": "Simulation",
    "dates": "Jul 2026",
    "status": "Finished",
@@ -854,30 +781,11 @@ window.SITE = {
    }
   },
   {
-   "slug": "cartscout",
-   "title": "CartScout: an RL environment for browser shopping agents",
-   "card": "Team hackathon build: a small model browses real retailer pages and returns a cited pick without buying. 22 of 40 held-out tasks scored 0.70 or more.",
-   "category": "Software",
-   "kind": "Software",
-   "dates": "Jun 2026",
-   "status": "Finished",
-   "wip": false,
-   "hero": {
-    "type": "image",
-    "src": "media/p/cartscout/hud-trace-emit-packet-1600-card.webp",
-    "alt": "HUD trace viewer: the agent's final packet JSON recommending a 24-pack of AA batteries at $13.49, beside the Amazon results page it read, scored 88%.",
-    "paper": true
-   },
-   "stat": {
-    "value": "22 / 40",
-    "label": "held-out eval runs scoring 0.70 or more on the environment's own scorer"
-   }
-  },
-  {
    "slug": "pennair-flight-controller",
    "title": "STM32 flight controller PCB design for competition UAVs",
    "card": "A flight controller board designed in Altium around one STM32F427 by a team of six. It was partly routed in December 2025 and fabricated after that.",
    "category": "FPGA and hardware",
+   "group": "Hardware",
    "kind": "Hardware design",
    "dates": "Sep 2025 to Jan 2026",
    "status": "Board fabricated",
@@ -897,6 +805,7 @@ window.SITE = {
    "title": "NaviGlass: head-worn object alerts on a Raspberry Pi 4",
    "card": "A head-worn Raspberry Pi 4 names the objects its camera detects and vibrates on the side they are on. Team course build from $83 of listed parts.",
    "category": "Embedded",
+   "group": "Hardware",
    "kind": "Hardware build",
    "dates": "Nov to Dec 2025",
    "status": "Finished",
@@ -916,6 +825,7 @@ window.SITE = {
    "title": "Hexacopter for synthetic aperture radar imaging",
    "card": "A team-built six-rotor drone that carries a PulsON 440 radar. My Python code forms SAR images by backprojection, at a resolution under 10 cm.",
    "category": "Robotics",
+   "group": "Hardware",
    "kind": "Hardware build",
    "dates": "Jun to Aug 2025",
    "status": "Finished",
@@ -931,10 +841,136 @@ window.SITE = {
    }
   },
   {
+   "slug": "autonomous-racecar",
+   "title": "Autonomous racecar for the MIT Beaver Works Grand Prix",
+   "card": "A scale-model car that drives a 9-section obstacle course on LIDAR, camera and IMU data. We placed first in our division and third of 11 teams at MIT.",
+   "category": "Robotics",
+   "group": "Hardware",
+   "kind": "Hardware build",
+   "dates": "Jun to Aug 2023",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "image",
+    "src": "media/p/autonomous-racecar/car-1262-card.webp",
+    "alt": "One of the program's cars on a desk, with a blue LIDAR on top, a depth camera on the front and a battery pack on the side, beside a laptop with code open."
+   },
+   "stat": {
+    "value": "1st and 3rd",
+    "label": "first in the international division, third of 11 teams overall, 2023 Grand Prix at MIT"
+   }
+  },
+  {
+   "slug": "panda-pick-place-il",
+   "title": "Imitation learning study on a simulated Franka Panda",
+   "card": "Behavior cloning and Diffusion Policy on a simulated Panda arm, in progress. A SAC baseline scored 0% after 1M steps on each of 3 seeds.",
+   "category": "Robotics",
+   "group": "Software",
+   "kind": "Simulation",
+   "dates": "Oct 2026 to now",
+   "status": "In progress: milestones 0 to 6 done, milestone 7 of 8 built, runs not started",
+   "wip": true,
+   "hero": {
+    "type": "video",
+    "src": "media/p/panda-pick-place-il/env-demo-card.mp4",
+    "poster": "media/p/panda-pick-place-il/env-demo-card-poster.webp",
+    "alt": "Simulated Franka Panda arm closing its gripper on a red cube on a checkered table, with a blue bin nearby, shown from a third-person view, the front camera and the wrist camera."
+   },
+   "stat": {
+    "value": "0 / 3",
+    "label": "untuned SAC seeds that solved the task in 1M env steps"
+   }
+  },
+  {
+   "slug": "quotedesk",
+   "title": "QuoteDesk: a quoting assistant for machine shops",
+   "card": "Team hackathon build. Gemini reads a buyer's email and PDF drawing into 10 spec fields with quoted evidence, and plain code decides what is missing.",
+   "category": "Software",
+   "group": "Software",
+   "kind": "Software",
+   "dates": "Oct 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "image",
+    "src": "media/p/quotedesk/intake-1600-card.webp",
+    "alt": "Screenshot of the QuoteDesk intake page: the buyer's email on the left, a preview of the bracket drawing on the right and a Start quote button.",
+    "paper": true
+   },
+   "stat": {
+    "value": "10",
+    "label": "spec fields in the schema, each needing quoted evidence"
+   }
+  },
+  {
+   "slug": "mpc-quadrotor",
+   "title": "Nonlinear MPC for a simulated quadrotor",
+   "card": "A simulated quadrotor flies three obstacle courses under nonlinear MPC and under PID. The MPC finished 3 of 3 with no contact, the PID 2 of 3.",
+   "category": "Controls",
+   "group": "Software",
+   "kind": "Simulation",
+   "dates": "Jul 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "video",
+    "src": "media/p/mpc-quadrotor/gauntlet-card.mp4",
+    "poster": "media/p/mpc-quadrotor/gauntlet-card-poster.webp",
+    "alt": "Side-by-side 3D animation of the gauntlet course: the MPC's green predicted path bends around an approaching orange sphere while the PID vehicle still flies straight at it."
+   },
+   "stat": {
+    "value": "3 / 3",
+    "label": "courses the MPC finished with no contact; the PID finished 2 of 3"
+   }
+  },
+  {
+   "slug": "quadruped-rl",
+   "title": "Simulated quadruped that learns to walk with PPO",
+   "card": "A simulated Unitree Go1 learns to walk from a shaped reward alone. The policy walked at 1.90 m/s and recovered from 39 of 40 pushes of 100 N.",
+   "category": "Robotics",
+   "group": "Software",
+   "kind": "Simulation",
+   "dates": "Jul 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "video",
+    "src": "media/p/quadruped-rl/walk-card.mp4",
+    "poster": "media/p/quadruped-rl/walk-card-poster.webp",
+    "alt": "MuJoCo render of a gray Unitree Go1 robot walking across a blue checkered floor while the camera tracks it from the front right."
+   },
+   "stat": {
+    "value": "1.90 m/s",
+    "label": "mean forward speed, with no falls in 20 clean episodes of 20 s"
+   }
+  },
+  {
+   "slug": "cartscout",
+   "title": "CartScout: an RL environment for browser shopping agents",
+   "card": "Team hackathon build: a small model browses real retailer pages and returns a cited pick without buying. 22 of 40 held-out tasks scored 0.70 or more.",
+   "category": "Software",
+   "group": "Software",
+   "kind": "Software",
+   "dates": "Jun 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "image",
+    "src": "media/p/cartscout/hud-trace-emit-packet-1600-card.webp",
+    "alt": "HUD trace viewer: the agent's final packet JSON recommending a 24-pack of AA batteries at $13.49, beside the Amazon results page it read, scored 88%.",
+    "paper": true
+   },
+   "stat": {
+    "value": "22 / 40",
+    "label": "held-out eval runs scoring 0.70 or more on the environment's own scorer"
+   }
+  },
+  {
    "slug": "expense-tracker",
    "title": "MERN expense tracker with rule-based analytics",
    "card": "A MERN personal finance app whose base follows a public tutorial. I added five rule-based analytics modules, including a health score and badges.",
    "category": "Software",
+   "group": "Software",
    "kind": "Software",
    "dates": "Jul to Aug 2025",
    "status": "Archived in Aug 2025",
@@ -950,6 +986,7 @@ window.SITE = {
    "title": "Backtested PPO trading agent with an HLS inference draft",
    "card": "A PPO agent trades hourly BTCUSDT in a backtest, with an unsynthesized HLS C++ draft of its network. It returned 36.37%; holding BTC returned 35.93%.",
    "category": "Software",
+   "group": "Software",
    "kind": "Simulation",
    "dates": "Jul 2025",
    "status": "Stopped after the backtest: hardware path not built",
@@ -963,25 +1000,6 @@ window.SITE = {
    "stat": {
     "value": "36.37%",
     "label": "return in one backtest run over 10,795 hourly BTCUSDT candles, no fees modeled"
-   }
-  },
-  {
-   "slug": "autonomous-racecar",
-   "title": "Autonomous racecar for the MIT Beaver Works Grand Prix",
-   "card": "A scale-model car that drives a 9-section obstacle course on LIDAR, camera and IMU data. We placed first in our division and third of 11 teams at MIT.",
-   "category": "Robotics",
-   "kind": "Hardware build",
-   "dates": "Jun to Aug 2023",
-   "status": "Finished",
-   "wip": false,
-   "hero": {
-    "type": "image",
-    "src": "media/p/autonomous-racecar/car-1262-card.webp",
-    "alt": "One of the program's cars on a desk, with a blue LIDAR on top, a depth camera on the front and a battery pack on the side, beside a laptop with code open."
-   },
-   "stat": {
-    "value": "1st and 3rd",
-    "label": "first in the international division, third of 11 teams overall, 2023 Grand Prix at MIT"
    }
   }
  ]
