@@ -718,6 +718,26 @@ window.SITE = {
    }
   },
   {
+   "slug": "gan-joint-drive",
+   "title": "GaN motor drive board for a robot joint",
+   "card": "A 74 mm round board that mounts behind a robot joint motor: three GaN half bridges, inline current sensing and EtherCAT. Rev A is being routed.",
+   "category": "FPGA and hardware",
+   "group": "Hardware",
+   "kind": "Hardware design",
+   "dates": "Nov 2026 to now",
+   "status": "In progress: placement done, routing under way",
+   "wip": true,
+   "hero": {
+    "type": "image",
+    "src": "media/p/gan-joint-drive/board-placed-1000-card.webp",
+    "alt": "Top copper of the round 74 mm board in Altium with all parts placed, the three half bridges along the bottom and the EtherCAT zone at the top."
+   },
+   "stat": {
+    "value": "1 kW",
+    "label": "design target from a 48 V bus at 100 kHz PWM, not yet built or measured"
+   }
+  },
+  {
    "slug": "can-ecu-sim",
    "title": "Simulated two-ECU CAN network on Zephyr",
    "card": "Two simulated Zephyr ECUs trade CRC-protected CAN frames through a gateway that injects faults. 23 of 23 system tests pass, also with a Rust sensor.",

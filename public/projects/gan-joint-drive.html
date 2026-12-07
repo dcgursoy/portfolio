@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GaN motor drive board for a robot joint · Deniz Gursoy</title>
+<meta name="description" content="A 74 mm round board that mounts behind a robot joint motor: three GaN half bridges, inline current sensing and EtherCAT. Rev A is being routed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GaN motor drive board for a robot joint · Deniz Gursoy">
+<meta property="og:description" content="A 74 mm round board that mounts behind a robot joint motor: three GaN half bridges, inline current sensing and EtherCAT. Rev A is being routed.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('dg-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/ask.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+  <div class="who">
+    <a class="who__name" href="../index.html">Deniz Gursoy</a>
+    <span class="who__line"><span class="nw">Electrical Engineering at UPenn ·</span> <span class="nw">Hardware Design, Robotics, and Embedded Systems</span></span>
+  </div>
+  <nav class="actions" aria-label="Site">
+    <div class="seg" role="group" aria-label="View"><a href="../index.html">Board</a><a href="../list.html">List</a></div>
+    <a class="btn" href="../resume/Deniz_Gursoy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="btn icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn--ink" href="mailto:dcgursoy07@gmail.com">Email me</a>
+  </nav>
+</header>
+
+
+  <main id="main">
+    <a class="crumb" href="../list.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+
+    <div class="proj-top">
+    <header class="proj-head">
+      <p class="eyebrow">FPGA and hardware · Hardware design</p>
+      <h1 class="h1">GaN motor drive board for a robot joint</h1>
+      <p class="lead">This is a three-phase motor drive designed to mount on the back of a quasi direct drive robot joint motor.</p>
+      <dl class="proj-meta">
+        <div><dt class="sr-only">Dates</dt><dd><b>Nov 2026 to now</b></dd></div>
+        <div><dt class="sr-only">Context</dt><dd>Personal project</dd></div>
+        <div><dt class="sr-only">Role</dt><dd>Solo</dd></div>
+        <div><dt class="sr-only">Status</dt><dd><span class="status status--wip">In progress: placement done, routing under way</span></dd></div>
+      </dl>
+    </header>
+
+    <figure class="frame proj-hero" style="--ar:1000/961;--arn:1.0406;--w:1000">
+<a href="../media/p/gan-joint-drive/board-placed-1000.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Top copper of the round 74 mm board in Altium with all parts placed, the three half bridges along the bottom and the EtherCAT zone at the top."><img src="../media/p/gan-joint-drive/board-placed-1000.webp" srcset="../media/p/gan-joint-drive/board-placed-1000.webp 1000w" sizes="(max-width: 1248px) 100vw, 1152px" width="1000" height="961" alt="Top copper of the round 74 mm board in Altium with all parts placed, the three half bridges along the bottom and the EtherCAT zone at the top." decoding="async"></a>    </figure>
+    </div>
+
+    <section class="stats-band" aria-label="Key numbers">
+      <div class="stats">
+<div class="stat"><b>1 kW</b><span>design target from a 48 V bus at 100 kHz PWM, not yet built or measured</span></div><div class="stat"><b>74 mm</b><span>round six-layer board that mounts on the back of the motor</span></div><div class="stat"><b>313 parts</b><span>placed, with 0 copper clearance violations on 985 pads</span></div><div class="stat"><b>2 paths</b><span>of hardware overcurrent shut-off, with no firmware in the loop</span></div>      </div>
+    </section>
+
+    <div class="proj-body" style="--aside-rows:3">
+      <div class="proj-main">
+        <div class="prose proj-more"><p>It switches a 48 V bus with GaN transistors at 100 kHz, measures phase current at inline shunts and talks to a host over two-port EtherCAT, all on a 74 mm round board. Rev A has its schematics, stackup, footprints and placement done, and routing is under way. Nothing has been fabricated or tested yet.</p></div>
+        <section aria-labelledby="s-problem">
+          <h2 class="h2" id="s-problem">The problem</h2>
+          <div class="prose">
+<p>A robot joint drive has to fit behind an 8 to 10 cm outrunner motor. It can only be cooled through the actuator housing. Rev A targets 1 kW from a 48 V bus at 100 kHz PWM, with 20 A RMS continuous per phase.</p><p>Its hardest case is standstill. A joint holding torque runs one half bridge at the full current amplitude as DC. That ruled out the integrated half bridge I started with.</p>          </div>
+        </section>
+        <section aria-labelledby="s-built">
+          <h2 class="h2" id="s-built">What is designed so far</h2>
+          <div class="prose">
+<p>The power stage has three half bridges, each a pair of EPC2367 GaN FETs driven by an LMG1210 in PWM mode. Dead time is set in hardware at 15 ns. The gate resistors are 0 Ω on purpose, so fast switching edges cannot turn the FETs back on.</p><p>Each phase current is measured at a 1 mΩ shunt by an INA241. Window comparators trip at about ±66 A and pull both the drivers&#39; enable and the STM32G474&#39;s timer break input. That gives two shut-off paths with no firmware in the loop.</p><p>A LAN9252 makes the board a two-port EtherCAT slave. Its sync signals land on the STM32&#39;s high-resolution timer, so the PWM can lock to the EtherCAT clock. An AS5047U encoder reads the rotor magnet from the motor side.</p><p>Back-to-back FETs at the 48 V input block reverse polarity and limit inrush, while still passing regenerated current back to the battery.</p><p>The six-layer stackup puts a 0.092 mm layer under each GaN power loop. The loop closes right under the FETs. The EtherCAT cable side is kept clear of every inner plane to hold its isolation barrier.</p>          </div>
+        </section>
+        <section aria-labelledby="s-results" class="has-figs">
+          <h2 class="h2" id="s-results">Where it stands</h2>
+          <div class="prose">
+<p>The schematic check reports 0 errors, and the compiled netlist matches the design netlist pin by pin. All 313 parts are placed on the 74 mm board, with 0 copper clearance violations across 985 pads.</p><p>Routing follows nine milestones. The ground planes, power stages, gate drive, current sense, supplies and input chain are routed. The EtherCAT pairs are in progress.</p>          </div>
+          <div class="figs">
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1726fr) minmax(0, 2018fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/927;--cap:1105px">
+<figcaption class="fig__label">The three power stages routed on the top layer</figcaption>                <div class="frame">
+<a href="../media/p/gan-joint-drive/power-stage-routed-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Close view of the three routed GaN half bridges, with the shared DC-link capacitor row above them and the phase output pads below."><img src="../media/p/gan-joint-drive/power-stage-routed-1600.webp" srcset="../media/p/gan-joint-drive/power-stage-routed-800.webp 800w, ../media/p/gan-joint-drive/power-stage-routed-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 524px" width="1600" height="927" alt="Close view of the three routed GaN half bridges, with the shared DC-link capacitor row above them and the phase output pads below." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+              <figure class="fig" style="--ar:1600/793;--cap:1291px">
+<figcaption class="fig__label">Schematic of the 48 V input protection</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/input-protection-schematic-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Schematic of the 48 V input: a TVS diode, two back-to-back protection FETs under a TPS48000 controller, the bus current shunt and the DC-link filter."><img src="../media/p/gan-joint-drive/input-protection-schematic-1600.webp" srcset="../media/p/gan-joint-drive/input-protection-schematic-800.webp 800w, ../media/p/gan-joint-drive/input-protection-schematic-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 612px" width="1600" height="793" alt="Schematic of the 48 V input: a TVS diode, two back-to-back protection FETs under a TPS48000 controller, the bus current shunt and the DC-link filter." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1113fr) minmax(0, 995fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/1438;--cap:712px">
+<figcaption class="fig__label">Schematic of one GaN half bridge, phase U</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/half-bridge-schematic-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Schematic of phase U: an LMG1210 gate driver, two EPC2367 GaN FETs, the DC-link capacitor bank and the 1 milliohm current shunt to the motor pad."><img src="../media/p/gan-joint-drive/half-bridge-schematic-1600.webp" srcset="../media/p/gan-joint-drive/half-bridge-schematic-800.webp 800w, ../media/p/gan-joint-drive/half-bridge-schematic-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 600px" width="1600" height="1438" alt="Schematic of phase U: an LMG1210 gate driver, two EPC2367 GaN FETs, the DC-link capacitor bank and the 1 milliohm current shunt to the motor pad." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+              <figure class="fig" style="--ar:1325/1332;--cap:637px">
+<figcaption class="fig__label">Placement floorplan, coloured by schematic block</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/floorplan-1325.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Top view of the round board with every part outline coloured by schematic block, the three half bridges along the bottom and EtherCAT at the top."><img src="../media/p/gan-joint-drive/floorplan-1325.webp" srcset="../media/p/gan-joint-drive/floorplan-800.webp 800w, ../media/p/gan-joint-drive/floorplan-1325.webp 1325w" sizes="(max-width: 720px) 100vw, 536px" width="1325" height="1332" alt="Top view of the round board with every part outline coloured by schematic block, the three half bridges along the bottom and EtherCAT at the top." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+            <div class="figrow" style="--cols:minmax(0, 2116fr);--rw:1101px">
+              <figure class="fig" style="--ar:1600/756;--cap:1101px">
+<figcaption class="fig__label">The six-layer stackup and what each layer carries</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/stackup-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Cross section of the six-layer stackup listing each layer&#39;s thickness and its job on the board."><img src="../media/p/gan-joint-drive/stackup-1600.webp" srcset="../media/p/gan-joint-drive/stackup-800.webp 800w, ../media/p/gan-joint-drive/stackup-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 1101px" width="1600" height="756" alt="Cross section of the six-layer stackup listing each layer&#39;s thickness and its job on the board." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section aria-labelledby="s-limits">
+          <h2 class="h2" id="s-limits">Limits and next steps</h2>
+          <div class="prose">
+<p>Every performance figure on this page is a design target or a calculation. The board has not been fabricated, powered or tested.</p><p>Next are the remaining signal routes, a full design rule check to zero, then fabrication and bring-up. The bring-up plan tests each target, starting with a double-pulse test of the power stage.</p>          </div>
+        </section>
+      </div>
+
+      <aside class="proj-aside" aria-labelledby="built-h">
+        <div class="proj-aside__in">
+          <h2 id="built-h">Built with</h2>
+          <ul class="tags"><li class="tag">Altium Designer</li><li class="tag">EPC2367 GaN FETs</li><li class="tag">LMG1210 gate drivers</li><li class="tag">INA241 current sense amplifiers</li><li class="tag">STM32G474</li><li class="tag">LAN9252 EtherCAT</li><li class="tag">AS5047U encoder</li><li class="tag">6-layer PCB</li><li class="tag">Python</li></ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="proj-ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask a question about this project</h2>
+      <p>An AI assistant answers from this site's text. It can be wrong; this page is the source.</p>
+      <div class="askbar">
+        <form class="askbar__form" data-ask-form data-ask-about="GaN motor drive board for a robot joint" role="search" aria-label="Ask a question about this project">
+          <span class="askbar__glyph" aria-hidden="true">&gt;_</span>
+          <input class="askbar__input" type="text" name="q" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Ask about this project…" aria-label="Ask about this project">
+          <button class="askbar__send" type="submit">Ask</button>
+        </form>
+        <ul class="askbar__picks" aria-label="Ready questions">
+          <li><button class="askbar__pick" type="button" data-ask-q="On the project &quot;GaN motor drive board for a robot joint&quot;, what was Deniz's own part?">What was his part?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the results of the project &quot;GaN motor drive board for a robot joint&quot;?">What were the results?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the limits of the project &quot;GaN motor drive board for a robot joint&quot;?">What are its limits?</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-nav" aria-label="More projects">
+      <a href="freertos-can-node.html"><span><span aria-hidden="true">&larr;</span> Previous project</span><b>FreeRTOS battery-module CAN node, simulated</b></a>
+      <a href="can-ecu-sim.html"><span>Next project <span aria-hidden="true">&rarr;</span></span><b>Simulated two-ECU CAN network on Zephyr</b></a>
+    </nav>
+  </main>
+
+  <footer class="foot">
+  <span>Deniz Gursoy · B.S.E. in electrical engineering, Penn, class of 2028</span>
+  <nav aria-label="Footer">
+    <a href="../index.html">Board</a>
+    <a href="../list.html#projects">Projects</a>
+    <a href="../resume/Deniz_Gursoy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="https://github.com/dcgursoy" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/dgursoy/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:dcgursoy07@gmail.com">dcgursoy07@gmail.com</a>
+  </nav>
+</footer>
+
+</div>
+<button class="ask-fab" type="button" data-ask-open><span aria-hidden="true">&gt;_</span> Ask me anything</button>
+<script src="../data/site.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/ask.js"></script>
+
+</body>
+</html>
