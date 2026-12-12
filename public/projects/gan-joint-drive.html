@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GaN motor drive board for a robot joint · Deniz Gursoy</title>
-<meta name="description" content="A 74 mm round board that mounts behind a robot joint motor: three GaN half bridges, inline current sensing and EtherCAT. Rev A is being routed.">
+<meta name="description" content="A 74 mm round GaN motor drive for a robot joint, with EtherCAT. Rev A is routed with 0 design rule violations and ready to order.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GaN motor drive board for a robot joint · Deniz Gursoy">
-<meta property="og:description" content="A 74 mm round board that mounts behind a robot joint motor: three GaN half bridges, inline current sensing and EtherCAT. Rev A is being routed.">
+<meta property="og:description" content="A 74 mm round GaN motor drive for a robot joint, with EtherCAT. Rev A is routed with 0 design rule violations and ready to order.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script>(function(){var t;try{t=localStorage.getItem('dg-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
@@ -45,66 +45,68 @@
     <header class="proj-head">
       <p class="eyebrow">FPGA and hardware · Hardware design</p>
       <h1 class="h1">GaN motor drive board for a robot joint</h1>
-      <p class="lead">This is a three-phase motor drive designed to mount on the back of a quasi direct drive robot joint motor.</p>
+      <p class="lead">This is a three-phase motor drive designed to mount on the back of a robot joint motor. It switches a 48 V bus with GaN transistors at 100 kHz and talks to a host over two-port EtherCAT, all on a 74 mm round board.</p>
       <dl class="proj-meta">
-        <div><dt class="sr-only">Dates</dt><dd><b>Nov 2026 to now</b></dd></div>
+        <div><dt class="sr-only">Dates</dt><dd><b>Nov to Dec 2026</b></dd></div>
         <div><dt class="sr-only">Context</dt><dd>Personal project</dd></div>
         <div><dt class="sr-only">Role</dt><dd>Solo</dd></div>
-        <div><dt class="sr-only">Status</dt><dd><span class="status status--wip">In progress: placement done, routing under way</span></dd></div>
+        <div><dt class="sr-only">Status</dt><dd><span class="status">Design finished, not yet built</span></dd></div>
       </dl>
+      <div class="proj-links">
+<a class="btn btn--ink" href="https://github.com/dcgursoy/gan-joint-drive" target="_blank" rel="noopener">Design files on GitHub <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/gan-joint-drive/blob/master/docs/design_log.md" target="_blank" rel="noopener">Design log <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/gan-joint-drive/blob/master/docs/bringup_plan.md" target="_blank" rel="noopener">Bring-up plan <span class="arrow" aria-hidden="true">&#8599;</span></a>      </div>
     </header>
 
-    <figure class="frame proj-hero" style="--ar:1000/961;--arn:1.0406;--w:1000">
-<a href="../media/p/gan-joint-drive/board-placed-1000.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Top copper of the round 74 mm board in Altium with all parts placed, the three half bridges along the bottom and the EtherCAT zone at the top."><img src="../media/p/gan-joint-drive/board-placed-1000.webp" srcset="../media/p/gan-joint-drive/board-placed-1000.webp 1000w" sizes="(max-width: 1248px) 100vw, 1152px" width="1000" height="961" alt="Top copper of the round 74 mm board in Altium with all parts placed, the three half bridges along the bottom and the EtherCAT zone at the top." decoding="async"></a>    </figure>
+    <figure class="frame proj-hero frame--paper" style="--ar:1600/823;--arn:1.9441;--w:1600">
+<a href="../media/p/gan-joint-drive/board-render-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Both faces of the round board: the top side full of parts, and the flat motor side with one small encoder chip in the middle."><img src="../media/p/gan-joint-drive/board-render-1600.webp" srcset="../media/p/gan-joint-drive/board-render-800.webp 800w, ../media/p/gan-joint-drive/board-render-1600.webp 1600w" sizes="(max-width: 1248px) 100vw, 1152px" width="1600" height="823" alt="Both faces of the round board: the top side full of parts, and the flat motor side with one small encoder chip in the middle." decoding="async"></a>    </figure>
     </div>
 
     <section class="stats-band" aria-label="Key numbers">
       <div class="stats">
-<div class="stat"><b>1 kW</b><span>design target from a 48 V bus at 100 kHz PWM, not yet built or measured</span></div><div class="stat"><b>74 mm</b><span>round six-layer board that mounts on the back of the motor</span></div><div class="stat"><b>313 parts</b><span>placed, with 0 copper clearance violations on 985 pads</span></div><div class="stat"><b>2 paths</b><span>of hardware overcurrent shut-off, with no firmware in the loop</span></div>      </div>
+<div class="stat"><b>1 kW</b><span>design target from a 48 V bus at 100 kHz PWM, not yet built or measured</span></div><div class="stat"><b>0 violations</b><span>in Altium&#39;s full design rule check of the routed board</span></div><div class="stat"><b>102 °C</b><span>calculated hottest junction through the 40 A RMS, 2 s overload at standstill</span></div><div class="stat"><b>74 mm</b><span>round six-layer board with 277 parts, 163 nets and 897 vias</span></div>      </div>
     </section>
 
     <div class="proj-body" style="--aside-rows:3">
       <div class="proj-main">
-        <div class="prose proj-more"><p>It switches a 48 V bus with GaN transistors at 100 kHz, measures phase current at inline shunts and talks to a host over two-port EtherCAT, all on a 74 mm round board. Rev A has its schematics, stackup, footprints and placement done, and routing is under way. Nothing has been fabricated or tested yet.</p></div>
+        <div class="prose proj-more"><p>The Rev A design is finished and packaged for a fab and an assembler. Nothing has been fabricated or tested yet.</p></div>
         <section aria-labelledby="s-problem">
           <h2 class="h2" id="s-problem">The problem</h2>
           <div class="prose">
-<p>A robot joint drive has to fit behind an 8 to 10 cm outrunner motor. It can only be cooled through the actuator housing. Rev A targets 1 kW from a 48 V bus at 100 kHz PWM, with 20 A RMS continuous per phase.</p><p>Its hardest case is standstill. A joint holding torque runs one half bridge at the full current amplitude as DC. That ruled out the integrated half bridge I started with.</p>          </div>
+<p>A robot joint drive has to fit behind an 8 to 10 cm outrunner motor, on the motor&#39;s axis. Its heat leaves through the board into the aluminum housing, so the motor side stays flat except for the encoder.</p><p>The hardest case is standstill. A joint holding torque runs one half bridge at the full current amplitude as DC, 56.6 A through the 2 s overload. A loss and thermal model ruled out the integrated GaN half bridge I started with: it reached 152 °C at continuous standstill.</p>          </div>
         </section>
         <section aria-labelledby="s-built">
-          <h2 class="h2" id="s-built">What is designed so far</h2>
+          <h2 class="h2" id="s-built">What I designed</h2>
           <div class="prose">
-<p>The power stage has three half bridges, each a pair of EPC2367 GaN FETs driven by an LMG1210 in PWM mode. Dead time is set in hardware at 15 ns. The gate resistors are 0 Ω on purpose, so fast switching edges cannot turn the FETs back on.</p><p>Each phase current is measured at a 1 mΩ shunt by an INA241. Window comparators trip at about ±66 A and pull both the drivers&#39; enable and the STM32G474&#39;s timer break input. That gives two shut-off paths with no firmware in the loop.</p><p>A LAN9252 makes the board a two-port EtherCAT slave. Its sync signals land on the STM32&#39;s high-resolution timer, so the PWM can lock to the EtherCAT clock. An AS5047U encoder reads the rotor magnet from the motor side.</p><p>Back-to-back FETs at the 48 V input block reverse polarity and limit inrush, while still passing regenerated current back to the battery.</p><p>The six-layer stackup puts a 0.092 mm layer under each GaN power loop. The loop closes right under the FETs. The EtherCAT cable side is kept clear of every inner plane to hold its isolation barrier.</p>          </div>
+<p>Each of the three half bridges is a pair of EPC2367 GaN FETs and an LMG1210 driver, with 15 ns of dead time set in hardware. Two FETs per phase split the heat into separate paths. The same model gives 73 °C at standstill and 102 °C through the overload, with the housing at 60 °C.</p><p>Each phase current is measured at a 1 mΩ shunt by an INA241. Comparators trip at about 66 A and at 60 V on the bus. They turn every gate off with no firmware in the loop.</p><p>The DC link needed a 0.47 µH inductor between the bulk capacitor and the ceramic bank. Without it, the bulk capacitor took 5.5 A of ripple against its 1.5 A rating. With it, the bulk capacitor sees 0.58 A.</p><p>An STM32G474 runs the control loop with an AS5047U encoder, and a LAN9252 adds two EtherCAT ports. Altium checks clearance within one layer only, so I voided every inner layer under the EtherCAT cable side to keep its isolation.</p>          </div>
         </section>
         <section aria-labelledby="s-results" class="has-figs">
-          <h2 class="h2" id="s-results">Where it stands</h2>
+          <h2 class="h2" id="s-results">Results</h2>
           <div class="prose">
-<p>The schematic check reports 0 errors, and the compiled netlist matches the design netlist pin by pin. All 313 parts are placed on the 74 mm board, with 0 copper clearance violations across 985 pads.</p><p>Routing follows nine milestones. The ground planes, power stages, gate drive, current sense, supplies and input chain are routed. The EtherCAT pairs are in progress.</p>          </div>
+<p>Routing is complete: 277 parts, 163 nets, 3.0 m of track and 897 vias on six layers. Altium&#39;s full design rule check reports 0 violations on every rule, and the schematic and board match.</p><p>The release holds Gerbers, drill files, ODB++, a sourced BOM and placement file for JLCPCB, schematics, an assembly drawing and a STEP model. A Gerber reader I wrote confirms 897 vias in the drill file, none opened in the solder mask, and an opening on every pad.</p><p>The six GaN FETs and 18 DC-link capacitors are not stocked by the assembler&#39;s distributor. I kept them and marked them for global sourcing, because the thermal and ripple numbers depend on those exact parts.</p>          </div>
           <div class="figs">
-            <div class="figrow figrow--pair" style="--cols:minmax(0, 1726fr) minmax(0, 2018fr);--rw:1152px">
-              <figure class="fig" style="--ar:1600/927;--cap:1105px">
-<figcaption class="fig__label">The three power stages routed on the top layer</figcaption>                <div class="frame">
-<a href="../media/p/gan-joint-drive/power-stage-routed-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Close view of the three routed GaN half bridges, with the shared DC-link capacitor row above them and the phase output pads below."><img src="../media/p/gan-joint-drive/power-stage-routed-1600.webp" srcset="../media/p/gan-joint-drive/power-stage-routed-800.webp 800w, ../media/p/gan-joint-drive/power-stage-routed-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 524px" width="1600" height="927" alt="Close view of the three routed GaN half bridges, with the shared DC-link capacitor row above them and the phase output pads below." loading="lazy" decoding="async"></a>                </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1762fr) minmax(0, 1436fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/908;--cap:1128px">
+<figcaption class="fig__label">System block diagram, as built</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/block-diagram-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Block diagram of the 48 V power path to the motor, with current sensing, EtherCAT and the encoder connected to an STM32G474."><img src="../media/p/gan-joint-drive/block-diagram-1600.webp" srcset="../media/p/gan-joint-drive/block-diagram-800.webp 800w, ../media/p/gan-joint-drive/block-diagram-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 626px" width="1600" height="908" alt="Block diagram of the 48 V power path to the motor, with current sensing, EtherCAT and the encoder connected to an STM32G474." loading="lazy" decoding="async"></a>                </div>
               </figure>
-              <figure class="fig" style="--ar:1600/793;--cap:1291px">
-<figcaption class="fig__label">Schematic of the 48 V input protection</figcaption>                <div class="frame frame--paper">
-<a href="../media/p/gan-joint-drive/input-protection-schematic-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Schematic of the 48 V input: a TVS diode, two back-to-back protection FETs under a TPS48000 controller, the bus current shunt and the DC-link filter."><img src="../media/p/gan-joint-drive/input-protection-schematic-1600.webp" srcset="../media/p/gan-joint-drive/input-protection-schematic-800.webp 800w, ../media/p/gan-joint-drive/input-protection-schematic-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 612px" width="1600" height="793" alt="Schematic of the 48 V input: a TVS diode, two back-to-back protection FETs under a TPS48000 controller, the bus current shunt and the DC-link filter." loading="lazy" decoding="async"></a>                </div>
+              <figure class="fig" style="--ar:1600/1114;--cap:919px">
+<figcaption class="fig__label">The six copper layers, rendered from the released Gerbers</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/copper-layers-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Six round copper plots, one per layer: the top layer with parts and power pours, two nearly solid ground planes, a sparse signal layer, a power layer and the bottom layer."><img src="../media/p/gan-joint-drive/copper-layers-1600.webp" srcset="../media/p/gan-joint-drive/copper-layers-800.webp 800w, ../media/p/gan-joint-drive/copper-layers-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 510px" width="1600" height="1114" alt="Six round copper plots, one per layer: the top layer with parts and power pours, two nearly solid ground planes, a sparse signal layer, a power layer and the bottom layer." loading="lazy" decoding="async"></a>                </div>
               </figure>
             </div>
-            <div class="figrow figrow--pair" style="--cols:minmax(0, 1113fr) minmax(0, 995fr);--rw:1152px">
+            <div class="figrow" style="--cols:minmax(0, 2740fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/584;--cap:1152px">
+<figcaption class="fig__label">Loss and hottest junction for three power stage options</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/power-stage-losses-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Bar charts of loss and hottest junction for three power stage options, where only the EPC2367 option stays under 125 °C in every case."><img src="../media/p/gan-joint-drive/power-stage-losses-1600.webp" srcset="../media/p/gan-joint-drive/power-stage-losses-800.webp 800w, ../media/p/gan-joint-drive/power-stage-losses-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 1152px" width="1600" height="584" alt="Bar charts of loss and hottest junction for three power stage options, where only the EPC2367 option stays under 125 °C in every case." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1113fr) minmax(0, 1413fr);--rw:1152px">
               <figure class="fig" style="--ar:1600/1438;--cap:712px">
 <figcaption class="fig__label">Schematic of one GaN half bridge, phase U</figcaption>                <div class="frame frame--paper">
-<a href="../media/p/gan-joint-drive/half-bridge-schematic-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Schematic of phase U: an LMG1210 gate driver, two EPC2367 GaN FETs, the DC-link capacitor bank and the 1 milliohm current shunt to the motor pad."><img src="../media/p/gan-joint-drive/half-bridge-schematic-1600.webp" srcset="../media/p/gan-joint-drive/half-bridge-schematic-800.webp 800w, ../media/p/gan-joint-drive/half-bridge-schematic-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 600px" width="1600" height="1438" alt="Schematic of phase U: an LMG1210 gate driver, two EPC2367 GaN FETs, the DC-link capacitor bank and the 1 milliohm current shunt to the motor pad." loading="lazy" decoding="async"></a>                </div>
+<a href="../media/p/gan-joint-drive/half-bridge-schematic-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Schematic of phase U: an LMG1210 gate driver, two EPC2367 GaN FETs, the DC-link capacitor bank and the 1 milliohm current shunt to the motor pad."><img src="../media/p/gan-joint-drive/half-bridge-schematic-1600.webp" srcset="../media/p/gan-joint-drive/half-bridge-schematic-800.webp 800w, ../media/p/gan-joint-drive/half-bridge-schematic-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 500px" width="1600" height="1438" alt="Schematic of phase U: an LMG1210 gate driver, two EPC2367 GaN FETs, the DC-link capacitor bank and the 1 milliohm current shunt to the motor pad." loading="lazy" decoding="async"></a>                </div>
               </figure>
-              <figure class="fig" style="--ar:1325/1332;--cap:637px">
-<figcaption class="fig__label">Placement floorplan, coloured by schematic block</figcaption>                <div class="frame frame--paper">
-<a href="../media/p/gan-joint-drive/floorplan-1325.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Top view of the round board with every part outline coloured by schematic block, the three half bridges along the bottom and EtherCAT at the top."><img src="../media/p/gan-joint-drive/floorplan-1325.webp" srcset="../media/p/gan-joint-drive/floorplan-800.webp 800w, ../media/p/gan-joint-drive/floorplan-1325.webp 1325w" sizes="(max-width: 720px) 100vw, 536px" width="1325" height="1332" alt="Top view of the round board with every part outline coloured by schematic block, the three half bridges along the bottom and EtherCAT at the top." loading="lazy" decoding="async"></a>                </div>
-              </figure>
-            </div>
-            <div class="figrow" style="--cols:minmax(0, 2116fr);--rw:1101px">
-              <figure class="fig" style="--ar:1600/756;--cap:1101px">
-<figcaption class="fig__label">The six-layer stackup and what each layer carries</figcaption>                <div class="frame frame--paper">
-<a href="../media/p/gan-joint-drive/stackup-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Cross section of the six-layer stackup listing each layer&#39;s thickness and its job on the board."><img src="../media/p/gan-joint-drive/stackup-1600.webp" srcset="../media/p/gan-joint-drive/stackup-800.webp 800w, ../media/p/gan-joint-drive/stackup-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 1101px" width="1600" height="756" alt="Cross section of the six-layer stackup listing each layer&#39;s thickness and its job on the board." loading="lazy" decoding="async"></a>                </div>
+              <figure class="fig" style="--ar:1600/1132;--cap:905px">
+<figcaption class="fig__label">Assembly drawing, top side</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/gan-joint-drive/assembly-drawing-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Black and white assembly drawing of the top side with every part outlined and labeled, the parts that are not fitted hatched, and notes and a title block on the right."><img src="../media/p/gan-joint-drive/assembly-drawing-1600.webp" srcset="../media/p/gan-joint-drive/assembly-drawing-800.webp 800w, ../media/p/gan-joint-drive/assembly-drawing-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 636px" width="1600" height="1132" alt="Black and white assembly drawing of the top side with every part outlined and labeled, the parts that are not fitted hatched, and notes and a title block on the right." loading="lazy" decoding="async"></a>                </div>
               </figure>
             </div>
           </div>
@@ -112,7 +114,7 @@
         <section aria-labelledby="s-limits">
           <h2 class="h2" id="s-limits">Limits and next steps</h2>
           <div class="prose">
-<p>Every performance figure on this page is a design target or a calculation. The board has not been fabricated, powered or tested.</p><p>Next are the remaining signal routes, a full design rule check to zero, then fabrication and bring-up. The bring-up plan tests each target, starting with a double-pulse test of the power stage.</p>          </div>
+<p>Every performance figure on this page is a design target or a calculation. The board has not been fabricated, powered or tested, and the motor is not chosen yet.</p><p>The bring-up plan maps all 59 requirements to tests. It starts with the logic supplies, proves the gate drive at low voltage, then runs a double-pulse test up to 48 V. For Rev B, the 5 V converter&#39;s inductor should move away from the MCU&#39;s analog supply, and the optional brake chopper next to the DC link.</p>          </div>
         </section>
       </div>
 
@@ -142,8 +144,8 @@
     </section>
 
     <nav class="proj-nav" aria-label="More projects">
-      <a href="freertos-can-node.html"><span><span aria-hidden="true">&larr;</span> Previous project</span><b>FreeRTOS battery-module CAN node, simulated</b></a>
-      <a href="can-ecu-sim.html"><span>Next project <span aria-hidden="true">&rarr;</span></span><b>Simulated two-ECU CAN network on Zephyr</b></a>
+      <a href="adapt-emg-board.html"><span><span aria-hidden="true">&larr;</span> Previous project</span><b>8-channel EMG acquisition system for a prosthetic arm</b></a>
+      <a href="freertos-can-node.html"><span>Next project <span aria-hidden="true">&rarr;</span></span><b>FreeRTOS battery-module CAN node, simulated</b></a>
     </nav>
   </main>
 

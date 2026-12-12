@@ -697,6 +697,27 @@ window.SITE = {
    }
   },
   {
+   "slug": "gan-joint-drive",
+   "title": "GaN motor drive board for a robot joint",
+   "card": "A 74 mm round GaN motor drive for a robot joint, with EtherCAT. Rev A is routed with 0 design rule violations and ready to order.",
+   "category": "FPGA and hardware",
+   "group": "Hardware",
+   "kind": "Hardware design",
+   "dates": "Nov to Dec 2026",
+   "status": "Design finished, not yet built",
+   "wip": false,
+   "hero": {
+    "type": "image",
+    "src": "media/p/gan-joint-drive/board-render-1600-card.webp",
+    "alt": "Both faces of the round board: the top side full of parts, and the flat motor side with one small encoder chip in the middle.",
+    "paper": true
+   },
+   "stat": {
+    "value": "1 kW",
+    "label": "design target from a 48 V bus at 100 kHz PWM, not yet built or measured"
+   }
+  },
+  {
    "slug": "freertos-can-node",
    "title": "FreeRTOS battery-module CAN node, simulated",
    "card": "A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.",
@@ -715,26 +736,6 @@ window.SITE = {
    "stat": {
     "value": "0 to 3 of 8",
     "label": "phases finished; the A/B bootloader is next"
-   }
-  },
-  {
-   "slug": "gan-joint-drive",
-   "title": "GaN motor drive board for a robot joint",
-   "card": "A 74 mm round board that mounts behind a robot joint motor: three GaN half bridges, inline current sensing and EtherCAT. Rev A is being routed.",
-   "category": "FPGA and hardware",
-   "group": "Hardware",
-   "kind": "Hardware design",
-   "dates": "Nov 2026 to now",
-   "status": "In progress: placement done, routing under way",
-   "wip": true,
-   "hero": {
-    "type": "image",
-    "src": "media/p/gan-joint-drive/board-placed-1000-card.webp",
-    "alt": "Top copper of the round 74 mm board in Altium with all parts placed, the three half bridges along the bottom and the EtherCAT zone at the top."
-   },
-   "stat": {
-    "value": "1 kW",
-    "label": "design target from a 48 V bus at 100 kHz PWM, not yet built or measured"
    }
   },
   {
