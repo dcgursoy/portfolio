@@ -708,9 +708,8 @@ window.SITE = {
    "wip": false,
    "hero": {
     "type": "image",
-    "src": "media/p/gan-joint-drive/board-render-1600-card.webp",
-    "alt": "Both faces of the round board: the top side full of parts, and the flat motor side with one small encoder chip in the middle.",
-    "paper": true
+    "src": "media/p/gan-joint-drive/board-3d-1021-card.webp",
+    "alt": "Altium 3D view of the round green board from the top, with the three half bridges along the bottom and the two EtherCAT connectors at the top."
    },
    "stat": {
     "value": "1 kW",
