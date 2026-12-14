@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FreeRTOS battery-module CAN node, simulated · Deniz Gursoy</title>
-<meta name="description" content="A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.">
+<title>FreeRTOS battery-module CAN node with A/B updates, simulated · Deniz Gursoy</title>
+<meta name="description" content="A simulated FreeRTOS battery node that updates its own firmware over CAN. After each of 1,062 power cuts mid-update, it booted and updated again.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FreeRTOS battery-module CAN node, simulated · Deniz Gursoy">
-<meta property="og:description" content="A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.">
+<meta property="og:title" content="FreeRTOS battery-module CAN node with A/B updates, simulated · Deniz Gursoy">
+<meta property="og:description" content="A simulated FreeRTOS battery node that updates its own firmware over CAN. After each of 1,062 power cuts mid-update, it booted and updated again.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script>(function(){var t;try{t=localStorage.getItem('dg-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
@@ -44,59 +44,59 @@
     <div class="proj-top">
     <header class="proj-head">
       <p class="eyebrow">Embedded · Simulation</p>
-      <h1 class="h1">FreeRTOS battery-module CAN node, simulated</h1>
-      <p class="lead">A FreeRTOS telemetry node for one module of a battery pack, simulated on a laptop: the firmware runs on the FreeRTOS POSIX port with a modeled CAN controller, sensor front end and watchdog.</p>
+      <h1 class="h1">FreeRTOS battery-module CAN node with A/B updates, simulated</h1>
+      <p class="lead">A FreeRTOS node for one module of a battery pack, simulated on a laptop and on a Cortex-M3 in QEMU.</p>
       <dl class="proj-meta">
-        <div><dt class="sr-only">Dates</dt><dd><b>Nov 2026 to now</b></dd></div>
+        <div><dt class="sr-only">Dates</dt><dd><b>Nov to Dec 2026</b></dd></div>
         <div><dt class="sr-only">Context</dt><dd>Personal project</dd></div>
         <div><dt class="sr-only">Role</dt><dd>Solo</dd></div>
-        <div><dt class="sr-only">Status</dt><dd><span class="status status--wip">In progress: phases 0 to 3 of 8 done</span></dd></div>
+        <div><dt class="sr-only">Status</dt><dd><span class="status status--live">Finished</span></dd></div>
       </dl>
       <div class="proj-links">
 <a class="btn btn--ink" href="https://github.com/dcgursoy/freertos-can-node" target="_blank" rel="noopener">Code on GitHub <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/freertos-can-node/blob/main/docs/bug-log.md" target="_blank" rel="noopener">Bug log <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/freertos-can-node/actions/workflows/ci.yml" target="_blank" rel="noopener">CI runs <span class="arrow" aria-hidden="true">&#8599;</span></a>      </div>
     </header>
 
-    <figure class="frame proj-hero frame--paper" style="--ar:1600/864;--arn:1.8519;--w:1600">
-<a href="../media/p/freertos-can-node/fault-timeline-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Timeline of CAN frames from the node: an overvoltage bit sets and clears, then a hung sensor task ends in a watchdog reset and a restart."><img src="../media/p/freertos-can-node/fault-timeline-1600.webp" srcset="../media/p/freertos-can-node/fault-timeline-800.webp 800w, ../media/p/freertos-can-node/fault-timeline-1600.webp 1600w" sizes="(max-width: 1248px) 100vw, 1152px" width="1600" height="864" alt="Timeline of CAN frames from the node: an overvoltage bit sets and clears, then a hung sensor task ends in a watchdog reset and a restart." decoding="async"></a>    </figure>
+    <figure class="frame proj-hero frame--paper" style="--ar:1600/1076;--arn:1.4870;--w:1600">
+<a href="../media/p/freertos-can-node/power-cuts-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Bar chart of 27 kinds of flash operation: after every cut the flash read as the state before (blue) or after (orange) the operation, and no check failed."><img src="../media/p/freertos-can-node/power-cuts-1600.webp" srcset="../media/p/freertos-can-node/power-cuts-800.webp 800w, ../media/p/freertos-can-node/power-cuts-1600.webp 1600w" sizes="(max-width: 1248px) 100vw, 1152px" width="1600" height="1076" alt="Bar chart of 27 kinds of flash operation: after every cut the flash read as the state before (blue) or after (orange) the operation, and no check failed." decoding="async"></a>    </figure>
     </div>
 
     <section class="stats-band" aria-label="Key numbers">
       <div class="stats">
-<div class="stat"><b>0 to 3 of 8</b><span>phases finished; the A/B bootloader is next</span></div><div class="stat"><b>978</b><span>Python tests pass in CI, plus 55 C test runs under sanitizers</span></div><div class="stat"><b>99.8%</b><span>line coverage of the portable C library in CI</span></div><div class="stat"><b>9</b><span>logged bugs, each re-created by a patch and caught again in CI</span></div>      </div>
+<div class="stat"><b>1,062</b><span>power cuts during updates; after each one the node booted and updated again</span></div><div class="stat"><b>60 / 60</b><span>updates over the bus on Linux, and 5 of 5 on a Cortex-M3 in QEMU</span></div><div class="stat"><b>99.9%</b><span>line coverage of the portable C library, checked in CI</span></div><div class="stat"><b>15</b><span>logged bugs, each put back by a patch and caught again in CI</span></div>      </div>
     </section>
 
     <div class="proj-body" style="--aside-rows:3">
       <div class="proj-main">
-        <div class="prose proj-more"><p>It publishes end-to-end protected telemetry, records faults as UDS-style diagnostic trouble codes and resets itself when a task hangs. Phases 0 to 3 of 8 are finished; the A/B bootloader, UDS firmware download and a Cortex-M3 build in QEMU are still to come.</p></div>
+        <div class="prose proj-more"><p>It publishes protected telemetry on CAN, records faults as diagnostic trouble codes and takes firmware updates over the same bus into the image slot it is not running. All nine phases are finished; nothing has run on real hardware.</p></div>
         <section aria-labelledby="s-problem">
           <h2 class="h2" id="s-problem">The problem</h2>
           <div class="prose">
-<p>A battery-module node reports cell voltages, temperatures and current on CAN, flags faults and recovers when its own firmware hangs. I wanted it built and tested on a laptop and in CI, with no board on the bench.</p><p>So the node runs as a Linux process on the FreeRTOS POSIX port. That port&#39;s tick runs slow against the wall clock, and a plain socket delivers every frame instantly and intact, which hides what a real bus does.</p>          </div>
+<p>A battery-module node reports cell data on CAN, flags faults and takes firmware updates over the same bus. The hard case is a supply that fails halfway through an update. The node must still start an image afterwards, and a new image that misbehaves must give way to the old one.</p><p>I wanted it built and tested without a board.</p>          </div>
         </section>
         <section aria-labelledby="s-built">
           <h2 class="h2" id="s-built">What I built</h2>
           <div class="prose">
-<p>A host platform layer removes three errors of the port without touching the V11.3.3 kernel. It locks the tick to CLOCK_MONOTONIC at link time, delivers simulated interrupts through lock-free rings and measures each task&#39;s real stack peak.</p><p>Five statically allocated tasks read a deterministic sensor model, filter the readings in fixed point and publish eight cyclic messages defined in a DBC file. Five of them carry AUTOSAR E2E (end-to-end) Profile 11 protection: a CRC and a rolling counter.</p><p>Faults come from outside, as on a bench: a control channel shorts the bus, opens a sense wire or hangs the sensor read.</p><ul><li>CAN controller model with exact stuffed frame lengths, arbitration and Bosch fault confinement, over SocketCAN or a UDP virtual bus.</li><li>Sixteen faults mapped to 24-bit trouble codes with the ISO 14229-1 (UDS) status byte.</li><li>AUTOSAR-style alive supervision gating an STM32 independent watchdog (IWDG) model, with the reset cause kept in a CRC-checked retained RAM cell.</li><li>C11 under -Werror, with cppcheck&#39;s MISRA C:2012 addon and clang-tidy in CI.</li></ul>          </div>
+<p>The same C11 application runs as a Linux process on the FreeRTOS POSIX port and on a Cortex-M3 in QEMU, where a bootloader jumps into one of two image slots. The CAN controller, flash and sensors are software models. A host platform layer locks the port&#39;s tick to the system clock without changing the V11.3.3 kernel.</p><p>Updates arrive as a UDS download over ISO-TP into the slot that is not running. A new image runs on trial: a tester or 5 s of good health confirms it, or after three unconfirmed starts the bootloader rolls back. The update log in flash is written so that a cut at any point leaves the state before or after.</p><ul><li>Seven statically allocated tasks and 14 CAN messages from one DBC file, 6 of them with AUTOSAR E2E Profile 11 protection.</li><li>A CAN controller model with Bosch error counters, bus off and recovery, over SocketCAN or a UDP virtual bus.</li><li>17 trouble codes readable over UDS, and task supervision behind a simulated hardware watchdog.</li></ul>          </div>
         </section>
         <section aria-labelledby="s-results" class="has-figs">
           <h2 class="h2" id="s-results">Results</h2>
           <div class="prose">
-<p>As of Nov 21, 2026, 978 Python tests pass in CI, plus 55 C test runs under AddressSanitizer and UBSan. Line coverage of the portable library is 99.8%. The E2E code matches an independent Python implementation on 20,193 requests.</p><p>On the laptop the locked tick measured 1000.1 µs, against 1128.8 µs for the stock port. When I hang the sensor read, the bus shows SAMPLE_TIMEOUT after about 100 ms and SUPERVISION_EXPIRED after about 300 ms. About 700 ms after the hang the watchdog resets the node.</p><p>A response-time analysis finds every task schedulable with the design budgets. The CAN transmit task is tightest: 973 µs worst case against a 1000 µs deadline. Moving the trouble-code work into the processing task would raise that to 1209 µs, so the lowest-priority task owns the codes.</p><p>The bug log holds nine defects: seven found in reviews of phases 0 and 1, two by tests as the code was written. CI re-creates each one from a patch and checks that its tests fail.</p>          </div>
+<p>The power-loss bench cut the supply 1,062 times inside the flash operations of an update. After every cut the flash read as the state before or after the cut operation, and the board started again and took the next update.</p><p>On the Linux build 60 of 60 updates over the bus succeeded. A 252,560-byte image took 23.3 s (median) at a modeled 500 kbit/s. The Cortex-M3 build took 5 of 5 updates in QEMU; its image is 72,032 bytes and the bootloader 22,788.</p><p>In 600 bus-off trials at three bit rates, the model&#39;s recovery took the ISO 11898-1 minimum of 1,408 bit times every time.</p><p>CI runs 931 C unit test cases under sanitizers, 1,803 Python tests, system tests and tests in QEMU. Line coverage of the portable library is 99.9%. CI puts each of the 15 logged bugs back with a patch and checks that its test catches it.</p>          </div>
           <div class="figs">
-            <div class="figrow figrow--pair" style="--cols:minmax(0, 1786fr) minmax(0, 2128fr);--rw:1152px">
-              <figure class="fig" style="--ar:1600/896;--cap:1143px">
-<figcaption class="fig__label">Telemetry decoded from the bus, simulated sensor front end</figcaption>                <div class="frame frame--paper">
-<a href="../media/p/freertos-can-node/telemetry-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Two plots over 21 seconds: pack current stepping through rest, discharge, peak and charge, and eight cell voltages sagging under load."><img src="../media/p/freertos-can-node/telemetry-1600.webp" srcset="../media/p/freertos-can-node/telemetry-800.webp 800w, ../media/p/freertos-can-node/telemetry-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 518px" width="1600" height="896" alt="Two plots over 21 seconds: pack current stepping through rest, discharge, peak and charge, and eight cell voltages sagging under load." loading="lazy" decoding="async"></a>                </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 2282fr) minmax(0, 2292fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/701;--cap:1461px">
+<figcaption class="fig__label">60 updates over the bus, host timing at a modeled 500 kbit/s</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/freertos-can-node/updates-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Scatter of 60 update times between 23.32 and 23.39 s, beside stacked bars where the erase takes about 3 s and the transfer the rest."><img src="../media/p/freertos-can-node/updates-1600.webp" srcset="../media/p/freertos-can-node/updates-800.webp 800w, ../media/p/freertos-can-node/updates-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 567px" width="1600" height="701" alt="Scatter of 60 update times between 23.32 and 23.39 s, beside stacked bars where the erase takes about 3 s and the transfer the rest." loading="lazy" decoding="async"></a>                </div>
               </figure>
-              <figure class="fig" style="--ar:1600/752;--cap:1362px">
-<figcaption class="fig__label">Response-time analysis with design budgets, not measurements</figcaption>                <div class="frame frame--paper">
-<a href="../media/p/freertos-can-node/response-times-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Bar list of seven tasks and interrupts showing worst-case response time as a share of each deadline; can_tx uses 973 of 1000 microseconds."><img src="../media/p/freertos-can-node/response-times-1600.webp" srcset="../media/p/freertos-can-node/response-times-800.webp 800w, ../media/p/freertos-can-node/response-times-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 618px" width="1600" height="752" alt="Bar list of seven tasks and interrupts showing worst-case response time as a share of each deadline; can_tx uses 973 of 1000 microseconds." loading="lazy" decoding="async"></a>                </div>
+              <figure class="fig" style="--ar:1600/698;--cap:1467px">
+<figcaption class="fig__label">Stack peaks and memory use of the Cortex-M3 build in QEMU</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/freertos-can-node/cortex-m3-memory-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Bar charts of eight task stacks on the Cortex-M3, the deepest at 1,364 of 2,048 bytes, beside memory regions drawn against their budgets."><img src="../media/p/freertos-can-node/cortex-m3-memory-1600.webp" srcset="../media/p/freertos-can-node/cortex-m3-memory-800.webp 800w, ../media/p/freertos-can-node/cortex-m3-memory-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 569px" width="1600" height="698" alt="Bar charts of eight task stacks on the Cortex-M3, the deepest at 1,364 of 2,048 bytes, beside memory regions drawn against their budgets." loading="lazy" decoding="async"></a>                </div>
               </figure>
             </div>
-            <div class="figrow" style="--cols:minmax(0, 2326fr);--rw:1152px">
-              <figure class="fig" style="--ar:1600/688;--cap:1152px">
-<figcaption class="fig__label">Host platform layer: tick accuracy and interrupt latency, host timing</figcaption>                <div class="frame frame--paper">
-<a href="../media/p/freertos-can-node/platform-timing-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Histogram of a 10 ms task&#39;s wake-up interval for the stock port and the locked tick, beside cumulative latency curves for two ways of delivering a simulated interrupt."><img src="../media/p/freertos-can-node/platform-timing-1600.webp" srcset="../media/p/freertos-can-node/platform-timing-800.webp 800w, ../media/p/freertos-can-node/platform-timing-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 1152px" width="1600" height="688" alt="Histogram of a 10 ms task&#39;s wake-up interval for the stock port and the locked tick, beside cumulative latency curves for two ways of delivering a simulated interrupt." loading="lazy" decoding="async"></a>                </div>
+            <div class="figrow" style="--cols:minmax(0, 1745fr);--rw:907px">
+              <figure class="fig" style="--ar:1600/917;--cap:907px">
+<figcaption class="fig__label">Bus off and recovery in the CAN controller model, 600 trials</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/freertos-can-node/bus-off-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Six panels: the transmit error counter climbing to bus off, recovery in exactly 1,408 bit times at three bit rates, and a hold-off doubling to 1,600 ms."><img src="../media/p/freertos-can-node/bus-off-1600.webp" srcset="../media/p/freertos-can-node/bus-off-800.webp 800w, ../media/p/freertos-can-node/bus-off-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 907px" width="1600" height="917" alt="Six panels: the transmit error counter climbing to bus off, recovery in exactly 1,408 bit times at three bit rates, and a hold-off doubling to 1,600 ms." loading="lazy" decoding="async"></a>                </div>
               </figure>
             </div>
           </div>
@@ -104,14 +104,14 @@
         <section aria-labelledby="s-limits">
           <h2 class="h2" id="s-limits">Limits and next steps</h2>
           <div class="prose">
-<p>None of this has run on a microcontroller. Every timing figure belongs to a laptop, and the execution-time budgets are design figures until phase 6 measures them. The bus model works on whole frames, with no bit timing or CAN FD.</p><p>Trouble codes live in RAM for now, so a reset loses them. The MISRA check is cppcheck&#39;s addon with documented deviations, which falls short of a compliance claim.</p><p>Phase 4 adds a simulated NOR flash and an A/B bootloader. After that come ISO-TP and UDS firmware download, measurements, and a Cortex-M3 build in QEMU.</p>          </div>
+<p>Nothing has run on real hardware. The CAN model works on whole frames, and the flash model has no weak bits, ECC or wear, so the power-loss result holds for the model only. No execution time was measured on a target: the response-time analysis uses assumed budgets, and its smallest margin is 2 µs of a 1,000 µs deadline.</p><p>Updates are checked for integrity only: there are no signatures and no protection against an older image. Trouble codes live in RAM and are lost at a reset. The next step is a board with a real CAN controller and flash.</p>          </div>
         </section>
       </div>
 
       <aside class="proj-aside" aria-labelledby="built-h">
         <div class="proj-aside__in">
           <h2 id="built-h">Built with</h2>
-          <ul class="tags"><li class="tag">FreeRTOS</li><li class="tag">C11</li><li class="tag">SocketCAN</li><li class="tag">AUTOSAR E2E Profile 11</li><li class="tag">UDS-style DTCs</li><li class="tag">cppcheck MISRA addon</li><li class="tag">Unity</li><li class="tag">pytest</li><li class="tag">GitHub Actions</li></ul>
+          <ul class="tags"><li class="tag">FreeRTOS</li><li class="tag">C11</li><li class="tag">UDS over ISO-TP</li><li class="tag">AUTOSAR E2E Profile 11</li><li class="tag">SocketCAN</li><li class="tag">QEMU Cortex-M3</li><li class="tag">Unity</li><li class="tag">pytest</li><li class="tag">GitHub Actions</li></ul>
         </div>
       </aside>
     </div>
@@ -120,22 +120,22 @@
       <h2 id="ask-h">Ask a question about this project</h2>
       <p>An AI assistant answers from this site's text. It can be wrong; this page is the source.</p>
       <div class="askbar">
-        <form class="askbar__form" data-ask-form data-ask-about="FreeRTOS battery-module CAN node, simulated" role="search" aria-label="Ask a question about this project">
+        <form class="askbar__form" data-ask-form data-ask-about="FreeRTOS battery-module CAN node with A/B updates, simulated" role="search" aria-label="Ask a question about this project">
           <span class="askbar__glyph" aria-hidden="true">&gt;_</span>
           <input class="askbar__input" type="text" name="q" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Ask about this project…" aria-label="Ask about this project">
           <button class="askbar__send" type="submit">Ask</button>
         </form>
         <ul class="askbar__picks" aria-label="Ready questions">
-          <li><button class="askbar__pick" type="button" data-ask-q="On the project &quot;FreeRTOS battery-module CAN node, simulated&quot;, what was Deniz's own part?">What was his part?</button></li>
-          <li><button class="askbar__pick" type="button" data-ask-q="What are the results of the project &quot;FreeRTOS battery-module CAN node, simulated&quot;?">What were the results?</button></li>
-          <li><button class="askbar__pick" type="button" data-ask-q="What are the limits of the project &quot;FreeRTOS battery-module CAN node, simulated&quot;?">What are its limits?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="On the project &quot;FreeRTOS battery-module CAN node with A/B updates, simulated&quot;, what was Deniz's own part?">What was his part?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the results of the project &quot;FreeRTOS battery-module CAN node with A/B updates, simulated&quot;?">What were the results?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the limits of the project &quot;FreeRTOS battery-module CAN node with A/B updates, simulated&quot;?">What are its limits?</button></li>
         </ul>
       </div>
     </section>
 
     <nav class="proj-nav" aria-label="More projects">
-      <a href="gan-joint-drive.html"><span><span aria-hidden="true">&larr;</span> Previous project</span><b>GaN motor drive board for a robot joint</b></a>
-      <a href="can-ecu-sim.html"><span>Next project <span aria-hidden="true">&rarr;</span></span><b>Simulated two-ECU CAN network on Zephyr</b></a>
+      <a href="adapt-emg-board.html"><span><span aria-hidden="true">&larr;</span> Previous project</span><b>8-channel EMG acquisition system for a prosthetic arm</b></a>
+      <a href="gan-joint-drive.html"><span>Next project <span aria-hidden="true">&rarr;</span></span><b>GaN motor drive board for a robot joint</b></a>
     </nav>
   </main>
 

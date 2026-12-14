@@ -697,6 +697,27 @@ window.SITE = {
    }
   },
   {
+   "slug": "freertos-can-node",
+   "title": "FreeRTOS battery-module CAN node with A/B updates, simulated",
+   "card": "A simulated FreeRTOS battery node that updates its own firmware over CAN. After each of 1,062 power cuts mid-update, it booted and updated again.",
+   "category": "Embedded",
+   "group": "Hardware",
+   "kind": "Simulation",
+   "dates": "Nov to Dec 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "image",
+    "src": "media/p/freertos-can-node/power-cuts-1600-card.webp",
+    "alt": "Bar chart of 27 kinds of flash operation: after every cut the flash read as the state before (blue) or after (orange) the operation, and no check failed.",
+    "paper": true
+   },
+   "stat": {
+    "value": "1,062",
+    "label": "power cuts during updates; after each one the node booted and updated again"
+   }
+  },
+  {
    "slug": "gan-joint-drive",
    "title": "GaN motor drive board for a robot joint",
    "card": "A 74 mm round GaN motor drive for a robot joint, with EtherCAT. Rev A is routed with 0 design rule violations and ready to order.",
@@ -714,27 +735,6 @@ window.SITE = {
    "stat": {
     "value": "1 kW",
     "label": "design target from a 48 V bus at 100 kHz PWM, not yet built or measured"
-   }
-  },
-  {
-   "slug": "freertos-can-node",
-   "title": "FreeRTOS battery-module CAN node, simulated",
-   "card": "A FreeRTOS battery telemetry node, simulated on a laptop, with protected CAN frames and two watchdogs. Phases 0 to 3 of 8 done; 978 tests pass in CI.",
-   "category": "Embedded",
-   "group": "Hardware",
-   "kind": "Simulation",
-   "dates": "Nov 2026 to now",
-   "status": "In progress: phases 0 to 3 of 8 done",
-   "wip": true,
-   "hero": {
-    "type": "image",
-    "src": "media/p/freertos-can-node/fault-timeline-1600-card.webp",
-    "alt": "Timeline of CAN frames from the node: an overvoltage bit sets and clears, then a hung sensor task ends in a watchdog reset and a restart.",
-    "paper": true
-   },
-   "stat": {
-    "value": "0 to 3 of 8",
-    "label": "phases finished; the A/B bootloader is next"
    }
   },
   {
