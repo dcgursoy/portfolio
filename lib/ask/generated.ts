@@ -304,16 +304,16 @@ export const PY_INT_MAX_STR_DIGITS = 4300;
 
 // Knowledge.idf() as server.py computes it for this knowledge text: IDF_BY_COUNT[n] is the value for a
 // word found in n of its IDF_SECTIONS sections.
-export const IDF_SECTIONS = 38;
+export const IDF_SECTIONS = 39;
 export const IDF_BY_COUNT: readonly number[] = [
-  4.343805421853684, 3.6635616461296463, 2.995732273553991, 2.614959778036198, 2.3513752571634776,
-  2.151762203259462, 1.992430164690206, 1.8607523407150064, 1.749199854809259, 1.6529230243738393,
-  1.5686159179138452, 1.4939250253122562, 1.4271163556401456, 1.366876275262789, 1.3121863889661687,
-  1.2622417124499117, 1.2163953243244932, 1.1741198411762548, 1.1349799328389845, 1.0986122886681098,
-  1.0647107369924282, 1.0330150061822965, 1.003302108863785, 0.9753796482441617, 0.9490805546971458,
-  0.9242589015233319, 0.9007865453381899, 0.878550403891308, 0.8574502318512216, 0.837396789404492,
-  0.8183103235139513, 0.8001193001121131, 0.7827593392496325, 0.7661723155748351, 0.750305594399894,
-  0.7351113796589773, 0.7205461547480596, 0.7065702008920861, 0.6931471805599453,
+  4.3694478524670215, 3.6888794541139363, 3.0204248861443626, 2.6390573296152584, 2.3749057545736716,
+  2.174751721484161, 2.0149030205422647, 1.8827312474337816, 1.7707060600302227, 1.6739764335716716,
+  1.589235205116581, 1.5141277326297755, 1.4469189829363254, 1.3862943611198906, 1.3312345839368631,
+  1.2809338454620642, 1.2347444629926896, 1.192138346678933, 1.1526795099383853, 1.1160040313799788,
+  1.0818051703517284, 1.0498221244986776, 1.0198314108149953, 0.9916401691159419, 0.965080896043587,
+  0.9400072584914712, 0.9162907318741551, 0.8938178760220965, 0.8724881092157621, 0.8522118751896328,
+  0.8329091229351039, 0.8145080375642126, 0.7969439742415889, 0.780158557549575, 0.7640989165322297,
+  0.7487170317147561, 0.7339691750802003, 0.7198154276421066, 0.706219262127298, 0.6931471805599453,
 ];
 
 // the site this export was made from
@@ -322,6 +322,7 @@ export const HAS_PROJECT_PAGES = true;
 /** The project pages that exist in public/, standing in for server.py's check that the file is there. */
 export const PROJECT_PAGES: ReadonlySet<string> = new Set([
   "/projects/adapt-emg-board.html",
+  "/projects/artix7-daq.html",
   "/projects/autonomous-racecar.html",
   "/projects/bms-simulator.html",
   "/projects/can-ecu-sim.html",
@@ -534,7 +535,7 @@ export const KNOWLEDGE_MD: string = [
   "",
   "## Projects",
   "",
-  "There are 19 projects. Each has a page at /projects/<slug>.html.",
+  "There are 20 projects. Each has a page at /projects/<slug>.html.",
   "",
   "### Autonomous tunnel boring machine controls",
   "",
@@ -601,6 +602,26 @@ export const KNOWLEDGE_MD: string = [
   "Results: A 10 s capture from one ADS1291 input holds 20,000 samples at gain 6. The raw trace rides on a drifting DC offset near 60 mV. Offline, a 20 to 450 Hz zero-phase band-pass with 60, 120 and 180 Hz notches removes it. After filtering, a separate capture shows six bursts. Their 100 ms RMS envelope peaks between about 200 and 300 µV and rests near 10 µV between bursts. During sensor bring-up I saw a repeating high-frequency artifact on the waveform. With the oscilloscope I traced it to SCLK coupling into the analog front end, near an imperfect ground plane boundary. I rerouted the sensitive traces and tightened the ground isolation there, and the artifact disappeared.",
   "",
   "Limits and next steps: Both captures are single-channel, and I have no eight-channel recording yet. The analysis plot warns that bursts are not automatically proven EMG. The raw capture works out to 2 kSPS, twice the 1 kSPS in the timing budget. The artifact fix has no before-and-after measurement. For the chip alone, the ADS1291 datasheet lists 1.3 µV RMS of input-referred noise at 1 kSPS and gain 6, inputs shorted. I have not measured noise on the boards. With an electrode attached, my filtered one-channel capture rests several times higher. By calculation, acquisition adds about 4 ms of delay at the 1 kSPS design rate. The ADS1291 filter settles within four conversions, and the eight reads are budgeted at 57.6 µs. That leaves out the analysis window, the classifier and the actuator, and I have not measured latency. EMG signals have driven the arm. The STM32H730 integration and the move to two servos are not finished. Next are on-board TinyML gesture classification and flexible or rigid-flex modules for better skin contact.",
+  "",
+  "### Artix-7 data acquisition board",
+  "",
+  "- Page: /projects/artix7-daq.html",
+  "- Area: FPGA and hardware. Type: Hardware design. When: Dec 2026 to present. Status: In progress: Rev A design finished, not yet built. Context: Personal project. Role: Solo.",
+  "- Built with: Altium Designer, Artix-7 XC7A35T, ADS4245 ADC, DDR3L, Gigabit Ethernet, Vivado, IBIS simulation, 6-layer PCB, Python",
+  "- Key number: 2 × 125 MSPS (14-bit channels sampled at the same time, design target)",
+  "- Key number: 512 MB (of DDR3L memory, about one second of both channels at full rate)",
+  "- Key number: 0 violations (in Altium's full design rule check of the routed board)",
+  "- Key number: 100 mm (square six-layer board with 435 parts, 315 nets and 1,563 vias)",
+  "",
+  "This is a two-channel, 14-bit data acquisition board built around an Artix-7 FPGA. It samples at 125 MSPS, keeps the capture in DDR3L memory and sends it to a computer over gigabit Ethernet. The Rev A design is finished and packaged for a fab and an assembler. Nothing has been fabricated or tested yet.",
+  "",
+  "The problem: Two channels at 125 million samples per second and 14 bits each make 3.5 Gb/s of data. Gigabit Ethernet carries only about 0.95 Gb/s. So the board records at full speed into its own memory and sends the capture out afterwards. The second difficulty is pins. The 256-ball FPGA has few of them, and the ADC, memory and Ethernet chip each need fast pins in particular places.",
+  "",
+  "What I designed: Each input goes through a THS4541 amplifier and a third-order low-pass filter at about 50 MHz to an ADS4245 ADC. Its 125 MHz clock has 0.1 ps of typical jitter, because about 0.7 ps would cost 3 dB of signal-to-noise ratio at a 50 MHz input. The samples and their clock cross 15 LVDS pairs into the FPGA and on to 512 MB of DDR3L. The memory bus runs at 650 Mb/s per pin and peaks at 10.4 Gb/s, against 4.0 Gb/s of stored samples. One FPGA bank could not hold the whole memory bus and its clock, so I moved one data byte to the neighboring bank. AMD's memory generator accepts that pinout, and all 132 pins place in Vivado without an error. One USB-C connector supplies 5 V and carries JTAG and a serial port. Four buck converters and four LDOs make the supplies and start in the order the FPGA, the memory and the Ethernet chip need.",
+  "",
+  "Results: Rev A is fully routed, with 6.3 m of track. Altium's full design rule check reports 0 violations, and the schematic and board match. I simulated the memory and Ethernet transmit lines on the finished layout, using the driver models Vivado exports for this FPGA. Every memory line passes. The weakest one opens 311 mV to each side of the reference on a read, where 90 mV is enough. The Ethernet transmit lines failed. They swung from −1.38 to 4.28 V, and the Ethernet chip allows −0.3 to 3.6 V. I put a 49.9 Ω resistor in each of the six lines and routed them again. The simulated swing is now −0.25 to 3.59 V. The release holds Gerbers, drill files, ODB++, a parts list, a placement file, schematics and an assembly drawing. A script reads the Gerbers back, and all six copper layers and 1,629 holes match the board.",
+  "",
+  "Limits and next steps: Every performance figure on this page is a design target, a calculation or a simulation. There is no FPGA code for the board yet. Ethernet timing has the thinnest margin. The slowest case leaves 46 ps of setup time and 26 ps of hold time, before the skew between the FPGA's outputs is taken off. The input capacitance of the Ethernet chip is my estimate, because its datasheet gives no value. Before ordering, I have to check pin 1 on a real expansion header, run AMD's power estimate for the 1.0 V supply and secure the ADC, which is scarce at the assembler.",
   "",
   "### FreeRTOS battery-module CAN node with A/B updates, simulated",
   "",

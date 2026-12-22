@@ -697,6 +697,26 @@ window.SITE = {
    }
   },
   {
+   "slug": "artix7-daq",
+   "title": "Artix-7 data acquisition board",
+   "card": "Two 125 MSPS channels into an Artix-7 FPGA with DDR3L memory and gigabit Ethernet. Rev A is routed with 0 design rule violations.",
+   "category": "FPGA and hardware",
+   "group": "Hardware",
+   "kind": "Hardware design",
+   "dates": "Dec 2026 to present",
+   "status": "In progress: Rev A design finished, not yet built",
+   "wip": true,
+   "hero": {
+    "type": "image",
+    "src": "media/p/artix7-daq/board-3d-910-card.webp",
+    "alt": "Altium 3D view of the square green board from the top, with the FPGA in the middle, the memory to its left, the ADC above and the Ethernet jack on the right."
+   },
+   "stat": {
+    "value": "2 × 125 MSPS",
+    "label": "14-bit channels sampled at the same time, design target"
+   }
+  },
+  {
    "slug": "freertos-can-node",
    "title": "FreeRTOS battery-module CAN node with A/B updates, simulated",
    "card": "A simulated FreeRTOS battery node that updates its own firmware over CAN. After each of 1,062 power cuts mid-update, it booted and updated again.",
