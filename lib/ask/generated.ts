@@ -612,6 +612,8 @@ export const KNOWLEDGE_MD: string = [
   "- Key number: 512 MB (of DDR3L memory, about one second of both channels at full rate)",
   "- Key number: 0 violations (in Altium's full design rule check of the routed board)",
   "- Key number: 100 mm (square six-layer board with 435 parts, 315 nets and 1,563 vias)",
+  "- Link: Design files on GitHub: https://github.com/dcgursoy/artix7-daq",
+  "- Link: Design log: https://github.com/dcgursoy/artix7-daq/blob/master/docs/design_log.md",
   "",
   "This is a two-channel, 14-bit data acquisition board built around an Artix-7 FPGA. It samples at 125 MSPS, keeps the capture in DDR3L memory and sends it to a computer over gigabit Ethernet. The Rev A design is finished and packaged for a fab and an assembler. Nothing has been fabricated or tested yet.",
   "",
