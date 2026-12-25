@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPU-accelerated field solver for PCB traces and vias · Deniz Gursoy</title>
+<meta name="description" content="I wrote 2D and 3D field solvers for PCB traces and vias, then moved the 3D one to the GPU with CUDA. It updates 1.9 billion points per second.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GPU-accelerated field solver for PCB traces and vias · Deniz Gursoy">
+<meta property="og:description" content="I wrote 2D and 3D field solvers for PCB traces and vias, then moved the 3D one to the GPU with CUDA. It updates 1.9 billion points per second.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('dg-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/ask.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+  <div class="who">
+    <a class="who__name" href="../index.html">Deniz Gursoy</a>
+    <span class="who__line"><span class="nw">Electrical Engineering at UPenn ·</span> <span class="nw">Hardware Design, Robotics, and Embedded Systems</span></span>
+  </div>
+  <nav class="actions" aria-label="Site">
+    <div class="seg" role="group" aria-label="View"><a href="../index.html">Board</a><a href="../list.html">List</a></div>
+    <a class="btn" href="../resume/Deniz_Gursoy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="btn icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn--ink" href="mailto:dcgursoy07@gmail.com">Email me</a>
+  </nav>
+</header>
+
+
+  <main id="main">
+    <a class="crumb" href="../list.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+
+    <div class="proj-top proj-top--side proj-top--wide">
+    <header class="proj-head">
+      <p class="eyebrow">Software</p>
+      <h1 class="h1">GPU-accelerated field solver for PCB traces and vias</h1>
+      <p class="lead">I wrote an electromagnetic field solver for PCB traces and vias in Python, C++ and CUDA. Give it a board stackup and it works out impedance, crosstalk, and how much of a signal makes it through a via.</p>
+      <dl class="proj-meta">
+        <div><dt class="sr-only">Dates</dt><dd><b>Dec 2026</b></dd></div>
+        <div><dt class="sr-only">Context</dt><dd>Personal project</dd></div>
+        <div><dt class="sr-only">Role</dt><dd>Solo</dd></div>
+        <div><dt class="sr-only">Status</dt><dd><span class="status status--live">Finished</span></dd></div>
+      </dl>
+      <div class="proj-links">
+<a class="btn btn--ink" href="https://github.com/dcgursoy/pcb-field-solver" target="_blank" rel="noopener">Code on GitHub <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/pcb-field-solver/blob/main/README.md#validation" target="_blank" rel="noopener">Validation tables <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/pcb-field-solver/blob/main/docs/design_log.md" target="_blank" rel="noopener">Design log <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/pcb-field-solver/actions/workflows/ci.yml" target="_blank" rel="noopener">CI runs <span class="arrow" aria-hidden="true">&#8599;</span></a>      </div>
+    </header>
+
+    <figure class="frame proj-hero frame--paper" style="--ar:940/800;--arn:1.1750;--w:940">
+<video src="../media/p/pcb-field-solver/via-pulse.mp4" poster="../media/p/pcb-field-solver/via-pulse-poster.webp" width="940" height="800" data-inview muted loop playsinline preload="none" aria-label="Animation: a pulse goes down a via and a wave spreads in rings between the planes, clearly weaker on the right with two return vias."></video>    </figure>
+    </div>
+
+    <section class="stats-band" aria-label="Key numbers">
+      <div class="stats">
+<div class="stat"><b>0.0028%</b><span>largest error of the 2D solver against 14 exact solutions</span></div><div class="stat"><b>3.23e-5</b><span>largest S-parameter difference from openEMS on a via with return vias (C++ version, same mesh)</span></div><div class="stat"><b>1.9 billion</b><span>grid points per second on a Tesla T4 GPU, single precision</span></div><div class="stat"><b>29% to 4%</b><span>power lost at a via at 10 GHz, before and after adding two return vias</span></div>      </div>
+    </section>
+
+    <div class="proj-body" style="--aside-rows:3">
+      <div class="proj-main">
+        <div class="prose proj-more"><p>The 3D solver runs on the GPU, and I checked the results against exact solutions and openEMS.</p></div>
+        <section aria-labelledby="s-problem">
+          <h2 class="h2" id="s-problem">The problem</h2>
+          <div class="prose">
+<p>Once signals get fast enough, a trace on a PCB stops acting like a plain wire. If its impedance changes, part of the signal bounces back. If it runs too close to another trace, some of the signal leaks over. At a via, the return current has to switch planes along with the signal, and with no return via nearby, some of the power escapes between the planes as a wave.</p><p>openEMS can already simulate all of this. I wrote my own solver because I wanted to understand how it works.</p>          </div>
+        </section>
+        <section aria-labelledby="s-built">
+          <h2 class="h2" id="s-built">What I built</h2>
+          <div class="prose">
+<p>I started with a 2D solver. It takes the cross-section of a trace, solves for the electric field, and gets the impedance from that. The field blows up at sharp copper corners, so it solves on three meshes and extrapolates from them.</p><p>The 3D solver steps Maxwell&#39;s equations through time (FDTD). I wrote it in NumPy first because that version is easy to check, then in C++, then in CUDA to run it on an NVIDIA GPU. The C++ and CUDA versions share the same update code, so I can test the math on a machine with no GPU.</p><ul><li>Board layers and materials are set in a YAML file.</li><li>The via model is a six-layer board, with or without return vias, and gives S-parameters and a TDR curve.</li><li>I profiled the GPU code, tried seven optimizations and kept two. A small via model now runs 1.39 times as fast as my first CUDA version.</li></ul>          </div>
+        </section>
+        <section aria-labelledby="s-results" class="has-figs">
+          <h2 class="h2" id="s-results">Results</h2>
+          <div class="prose">
+<p>The 2D solver lands within 0.0028% of 14 exact solutions. For the 3D solver, I ran a via with return vias in openEMS on the same mesh. The S-parameters from my C++ version matched to within 3.23e-5 from 1 to 20 GHz. The GPU version stays within 2.13e-5 of NumPy after 1,000 steps in single precision.</p><p>At 10 GHz, the via loses about 29% of the signal power between the planes when it has no return vias. Adding two brings that down to about 4%, and you can see the weaker wave in the animation at the top.</p><p>I also looked at crosstalk between two 50 ohm traces, one trace width apart for 100 mm. On the outer layer, the other trace picks up 7.3% of an 80 ps step at the near end and -36% at the far end. On an inner layer the near end is similar at 6.3%, but the far end drops to 0.09%.</p><p>I ran the GPU version on a Tesla T4 in Google Colab, where it updates 1.9 billion grid points per second on the finest via model. On a smaller via model it is 109 times as fast as my C++ version on that machine&#39;s CPU, a 2.0 GHz Xeon with two virtual cores.</p>          </div>
+          <div class="figs">
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1333fr) minmax(0, 1500fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/1200;--cap:853px">
+<figcaption class="fig__label">Via with and without return vias (shading: estimated mesh error)</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/pcb-field-solver/via-results-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Four plots against frequency or time: with return vias the via passes more signal, reflects less, loses less power and keeps the TDR near 50 ohm."><img src="../media/p/pcb-field-solver/via-results-1600.webp" srcset="../media/p/pcb-field-solver/via-results-800.webp 800w, ../media/p/pcb-field-solver/via-results-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 535px" width="1600" height="1200" alt="Four plots against frequency or time: with return vias the via passes more signal, reflects less, loses less power and keeps the TDR near 50 ohm." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+              <figure class="fig" style="--ar:1440/960;--cap:960px">
+<figcaption class="fig__label">3D solver speed on the Tesla T4 GPU and on the CPU</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/pcb-field-solver/gpu-speed-1440.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Log plot of speed against grid size: the Tesla T4 near 1,000 to 2,400 million points per second, the 2-vCPU Xeon near 7 to 19."><img src="../media/p/pcb-field-solver/gpu-speed-1440.webp" srcset="../media/p/pcb-field-solver/gpu-speed-800.webp 800w, ../media/p/pcb-field-solver/gpu-speed-1440.webp 1440w" sizes="(max-width: 720px) 100vw, 601px" width="1440" height="960" alt="Log plot of speed against grid size: the Tesla T4 near 1,000 to 2,400 million points per second, the 2-vCPU Xeon near 7 to 19." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1524fr) minmax(0, 2045fr);--rw:1152px">
+              <figure class="fig" style="--ar:1024/672;--cap:975px">
+<figcaption class="fig__label">Microstrip impedance from my 2D solver and a published formula</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/pcb-field-solver/impedance-vs-width-1024.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Impedance falling with trace width from 0.08 to 0.40 mm; the solver&#39;s markers sit on the Hammerstad-Jensen lines for thin and 2 oz copper."><img src="../media/p/pcb-field-solver/impedance-vs-width-1024.webp" srcset="../media/p/pcb-field-solver/impedance-vs-width-800.webp 800w, ../media/p/pcb-field-solver/impedance-vs-width-1024.webp 1024w" sizes="(max-width: 720px) 100vw, 485px" width="1024" height="672" alt="Impedance falling with trace width from 0.08 to 0.40 mm; the solver&#39;s markers sit on the Hammerstad-Jensen lines for thin and 2 oz copper." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+              <figure class="fig" style="--ar:1440/704;--cap:1309px">
+<figcaption class="fig__label">Crosstalk against the gap between two 50 ohm traces</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/pcb-field-solver/crosstalk-vs-gap-1440.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Two log plots: crosstalk falls as the gap grows, and much faster for the inner stripline than for the outer microstrip."><img src="../media/p/pcb-field-solver/crosstalk-vs-gap-1440.webp" srcset="../media/p/pcb-field-solver/crosstalk-vs-gap-800.webp 800w, ../media/p/pcb-field-solver/crosstalk-vs-gap-1440.webp 1440w" sizes="(max-width: 720px) 100vw, 651px" width="1440" height="704" alt="Two log plots: crosstalk falls as the gap grows, and much faster for the inner stripline than for the outer microstrip." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section aria-labelledby="s-limits">
+          <h2 class="h2" id="s-limits">Next steps</h2>
+          <div class="prose">
+<p>Next I want to add copper and dielectric losses to the board models and run the via on a finer mesh.</p>          </div>
+        </section>
+      </div>
+
+      <aside class="proj-aside" aria-labelledby="built-h">
+        <div class="proj-aside__in">
+          <h2 id="built-h">Built with</h2>
+          <ul class="tags"><li class="tag">Python</li><li class="tag">NumPy</li><li class="tag">SciPy</li><li class="tag">C++17</li><li class="tag">CUDA</li><li class="tag">pybind11</li><li class="tag">openEMS</li><li class="tag">pytest</li><li class="tag">GitHub Actions</li></ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="proj-ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask a question about this project</h2>
+      <p>An AI assistant answers from this site's text. It can be wrong; this page is the source.</p>
+      <div class="askbar">
+        <form class="askbar__form" data-ask-form data-ask-about="GPU-accelerated field solver for PCB traces and vias" role="search" aria-label="Ask a question about this project">
+          <span class="askbar__glyph" aria-hidden="true">&gt;_</span>
+          <input class="askbar__input" type="text" name="q" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Ask about this project…" aria-label="Ask about this project">
+          <button class="askbar__send" type="submit">Ask</button>
+        </form>
+        <ul class="askbar__picks" aria-label="Ready questions">
+          <li><button class="askbar__pick" type="button" data-ask-q="On the project &quot;GPU-accelerated field solver for PCB traces and vias&quot;, what was Deniz's own part?">What was his part?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the results of the project &quot;GPU-accelerated field solver for PCB traces and vias&quot;?">What were the results?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the limits of the project &quot;GPU-accelerated field solver for PCB traces and vias&quot;?">What are its limits?</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-nav" aria-label="More projects">
+      <a href="autonomous-racecar.html"><span><span aria-hidden="true">&larr;</span> Previous project</span><b>Autonomous racecar for the MIT Beaver Works Grand Prix</b></a>
+      <a href="panda-pick-place-il.html"><span>Next project <span aria-hidden="true">&rarr;</span></span><b>Imitation learning study on a simulated Franka Panda</b></a>
+    </nav>
+  </main>
+
+  <footer class="foot">
+  <span>Deniz Gursoy · B.S.E. in electrical engineering, Penn, class of 2028</span>
+  <nav aria-label="Footer">
+    <a href="../index.html">Board</a>
+    <a href="../list.html#projects">Projects</a>
+    <a href="../resume/Deniz_Gursoy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="https://github.com/dcgursoy" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/dgursoy/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:dcgursoy07@gmail.com">dcgursoy07@gmail.com</a>
+  </nav>
+</footer>
+
+</div>
+<button class="ask-fab" type="button" data-ask-open><span aria-hidden="true">&gt;_</span> Ask me anything</button>
+<script src="../data/site.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/ask.js"></script>
+
+</body>
+</html>

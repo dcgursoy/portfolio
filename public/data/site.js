@@ -901,6 +901,28 @@ window.SITE = {
    }
   },
   {
+   "slug": "pcb-field-solver",
+   "title": "GPU-accelerated field solver for PCB traces and vias",
+   "card": "I wrote 2D and 3D field solvers for PCB traces and vias, then moved the 3D one to the GPU with CUDA. It updates 1.9 billion points per second.",
+   "category": "Software",
+   "group": "Software",
+   "kind": "Software",
+   "dates": "Dec 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "video",
+    "src": "media/p/pcb-field-solver/via-pulse-card.mp4",
+    "poster": "media/p/pcb-field-solver/via-pulse-card-poster.webp",
+    "alt": "Animation: a pulse goes down a via and a wave spreads in rings between the planes, clearly weaker on the right with two return vias.",
+    "paper": true
+   },
+   "stat": {
+    "value": "0.0028%",
+    "label": "largest error of the 2D solver against 14 exact solutions"
+   }
+  },
+  {
    "slug": "panda-pick-place-il",
    "title": "Imitation learning study on a simulated Franka Panda",
    "card": "Behavior cloning and Diffusion Policy on a simulated Panda arm, in progress. A SAC baseline scored 0% after 1M steps on each of 3 seeds.",
