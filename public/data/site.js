@@ -699,7 +699,7 @@ window.SITE = {
   {
    "slug": "artix7-daq",
    "title": "Artix-7 data acquisition board",
-   "card": "Two 125 MSPS channels into an Artix-7 FPGA with DDR3L memory and gigabit Ethernet. Rev A is routed with 0 design rule violations.",
+   "card": "An Artix-7 board to record two 125 MSPS channels in DDR3L and send them over gigabit Ethernet. Rev A is routed with 0 design rule violations.",
    "category": "FPGA and hardware",
    "group": "Hardware",
    "kind": "Hardware design",
@@ -709,7 +709,7 @@ window.SITE = {
    "hero": {
     "type": "image",
     "src": "media/p/artix7-daq/board-3d-910-card.webp",
-    "alt": "Altium 3D view of the square green board from the top, with the FPGA in the middle, the memory to its left, the ADC above and the Ethernet jack on the right."
+    "alt": "The square green board seen from above in Altium, with the FPGA in the middle, the memory to its left, the ADC above and the Ethernet jack on the right."
    },
    "stat": {
     "value": "2 × 125 MSPS",
