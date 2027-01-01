@@ -758,6 +758,26 @@ window.SITE = {
    }
   },
   {
+   "slug": "rv32im-rtl2gds",
+   "title": "RISC-V processor core, from SystemVerilog to chip layout",
+   "card": "I wrote a 32-bit RISC-V core in SystemVerilog, checked it with formal proofs, and took it to a clean 130 nm chip layout at 62.5 MHz.",
+   "category": "FPGA and hardware",
+   "group": "Hardware",
+   "kind": "Hardware design",
+   "dates": "Dec 2026",
+   "status": "Finished",
+   "wip": false,
+   "hero": {
+    "type": "image",
+    "src": "media/p/rv32im-rtl2gds/chip-990-card.webp",
+    "alt": "The whole layout of the core from above: a square packed with thin orange, green and white wires, crossed by four pairs of white vertical power lines."
+   },
+   "stat": {
+    "value": "62.5 MHz",
+    "label": "clock of the finished layout in the worst case, from timing analysis"
+   }
+  },
+  {
    "slug": "can-ecu-sim",
    "title": "Simulated two-ECU CAN network on Zephyr",
    "card": "Two simulated Zephyr ECUs trade CRC-protected CAN frames through a gateway that injects faults. 23 of 23 system tests pass, also with a Rust sensor.",

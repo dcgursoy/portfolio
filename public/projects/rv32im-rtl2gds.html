@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RISC-V processor core, from SystemVerilog to chip layout · Deniz Gursoy</title>
+<meta name="description" content="I wrote a 32-bit RISC-V core in SystemVerilog, checked it with formal proofs, and took it to a clean 130 nm chip layout at 62.5 MHz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RISC-V processor core, from SystemVerilog to chip layout · Deniz Gursoy">
+<meta property="og:description" content="I wrote a 32-bit RISC-V core in SystemVerilog, checked it with formal proofs, and took it to a clean 130 nm chip layout at 62.5 MHz.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('dg-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/ask.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+  <div class="who">
+    <a class="who__name" href="../index.html">Deniz Gursoy</a>
+    <span class="who__line"><span class="nw">Electrical Engineering at UPenn ·</span> <span class="nw">Hardware Design, Robotics, and Embedded Systems</span></span>
+  </div>
+  <nav class="actions" aria-label="Site">
+    <div class="seg" role="group" aria-label="View"><a href="../index.html">Board</a><a href="../list.html">List</a></div>
+    <a class="btn" href="../resume/Deniz_Gursoy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="btn icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn--ink" href="mailto:dcgursoy07@gmail.com">Email me</a>
+  </nav>
+</header>
+
+
+  <main id="main">
+    <a class="crumb" href="../list.html#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+
+    <div class="proj-top proj-top--side proj-top--wide">
+    <header class="proj-head">
+      <p class="eyebrow">FPGA and hardware · Hardware design</p>
+      <h1 class="h1">RISC-V processor core, from SystemVerilog to chip layout</h1>
+      <p class="lead">I wrote a 32-bit RISC-V processor core in SystemVerilog and took it to a finished chip layout in a 130 nm process. It has not been manufactured, so its speeds come from timing analysis and its benchmark scores from simulation.</p>
+      <dl class="proj-meta">
+        <div><dt class="sr-only">Dates</dt><dd><b>Dec 2026</b></dd></div>
+        <div><dt class="sr-only">Context</dt><dd>Personal project</dd></div>
+        <div><dt class="sr-only">Role</dt><dd>Solo</dd></div>
+        <div><dt class="sr-only">Status</dt><dd><span class="status status--live">Finished</span></dd></div>
+      </dl>
+      <div class="proj-links">
+<a class="btn btn--ink" href="https://github.com/dcgursoy/rv32im-rtl2gds" target="_blank" rel="noopener">Code on GitHub <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/rv32im-rtl2gds/blob/main/docs/spec.md" target="_blank" rel="noopener">Specification <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/rv32im-rtl2gds/blob/main/docs/formal.md" target="_blank" rel="noopener">What is proven <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="link" href="https://github.com/dcgursoy/rv32im-rtl2gds/blob/main/docs/physical.md" target="_blank" rel="noopener">Layout and timing <span class="arrow" aria-hidden="true">&#8599;</span></a>      </div>
+    </header>
+
+    <figure class="frame proj-hero" style="--ar:990/974;--arn:1.0164;--w:990">
+<a href="../media/p/rv32im-rtl2gds/chip-990.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: The whole layout of the core from above: a square packed with thin orange, green and white wires, crossed by four pairs of white vertical power lines."><img src="../media/p/rv32im-rtl2gds/chip-990.webp" srcset="../media/p/rv32im-rtl2gds/chip-800.webp 800w, ../media/p/rv32im-rtl2gds/chip-990.webp 990w" sizes="(max-width: 1000px) 100vw, 46vw" width="990" height="974" alt="The whole layout of the core from above: a square packed with thin orange, green and white wires, crossed by four pairs of white vertical power lines." decoding="async"></a>    </figure>
+    </div>
+
+    <section class="stats-band" aria-label="Key numbers">
+      <div class="stats">
+<div class="stat"><b>62.5 MHz</b><span>clock of the finished layout in the worst case, from timing analysis</span></div><div class="stat"><b>0 errors</b><span>in the design rule, layout versus schematic and antenna checks</span></div><div class="stat"><b>51 million</b><span>instructions compared with the Spike simulator, and all of them match</span></div><div class="stat"><b>2.37</b><span>CoreMark per MHz in simulation, and 2.71 with the branch predictor</span></div>      </div>
+    </section>
+
+    <div class="proj-body" style="--aside-rows:3">
+      <div class="proj-main">
+        <div class="prose proj-more"><p>I checked it against a reference simulator and with formal proofs, and used the timing reports to make it faster. Later I added caches and a branch predictor, and ran FreeRTOS on it in simulation.</p></div>
+        <section aria-labelledby="s-problem">
+          <h2 class="h2" id="s-problem">The problem</h2>
+          <div class="prose">
+<p>A pipelined processor works on several instructions at once, and they get in each other&#39;s way. One needs a result that isn&#39;t ready yet, or an interrupt arrives while a load is still waiting for memory.</p><p>I wanted to handle all of those cases and be able to show it. I also wanted to see what happens to the clock once the code becomes gates and wires.</p>          </div>
+        </section>
+        <section aria-labelledby="s-built">
+          <h2 class="h2" id="s-built">What I built</h2>
+          <div class="prose">
+<p>The core runs RV32IM, the basic 32-bit RISC-V instructions plus multiply and divide. It has five stages with forwarding, traps and a timer interrupt. I wrote a spec with a table of every hazard before any code.</p><p>I used LibreLane and OpenROAD to place and route it in SkyWater&#39;s open 130 nm process. A cut-down version with 16 registers and no multiplier or divider fits a Tiny Tapeout block in IHP&#39;s 130 nm process at 25 MHz. It uses external flash and RAM chips.</p><p>I added these after the layout was finished:</p><ul><li>Two 4 KiB caches that share one AXI4 port. The core itself did not change.</li><li>An optional branch predictor that remembers where 16 recent branches and jumps went.</li><li>FreeRTOS with its official RISC-V port, running on the core in simulation.</li><li>A version for the Artix-7 FPGA that meets timing at 107.5 MHz in Vivado.</li></ul>          </div>
+        </section>
+        <section aria-labelledby="s-results" class="has-figs">
+          <h2 class="h2" id="s-results">Results</h2>
+          <div class="prose">
+<p>The final layout is 551 by 562 µm and has 19,371 cells. That is the core and its timer, without memory, caches or the predictor. It passes the design rule, layout versus schematic and antenna checks with no errors, and meets setup and hold at all nine timing corners.</p><p>I compared the core with Spike, a RISC-V reference simulator, instruction by instruction. I also wrote properties for the forwarding, stalls, traps and bus rules and proved them by induction, for runs of any length. To test the checks, I put 45 faults into the core and its branch predictor, one at a time. The proofs caught all 45, and the directed tests caught 40.</p><p>The timing reports led to seven changes, made in six steps. Together they moved the clock from 52.0 to 62.7 MHz, taking the median of five layouts each time. Most of that came from the first one, carry-save adders in the multiplier.</p><p>On CoreMark, taken branches and jumps wasted 17.6% of the cycles, so I built the predictor. It raises CoreMark per MHz by 14%. With it the median clock of eight layouts is 4% lower, so the gain in CoreMark per second is 10%. The cells take 12% more area.</p><p>With memory 20 cycles away, CoreMark runs 7.4 times as fast with the caches.</p>          </div>
+          <div class="figs">
+            <div class="figrow" style="--cols:minmax(0, 2330fr);--rw:1152px">
+              <figure class="fig" style="--ar:2367/1016;--cap:1152px">
+<figcaption class="fig__label">The five stages of the pipeline</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/rv32im-rtl2gds/pipeline-2367.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Block diagram of the five stages, fetch to commit, with the two memories above and the forwarding and flush paths drawn below."><img src="../media/p/rv32im-rtl2gds/pipeline-2367.webp" srcset="../media/p/rv32im-rtl2gds/pipeline-1200.webp 1200w, ../media/p/rv32im-rtl2gds/pipeline-2367.webp 2367w" sizes="(max-width: 720px) 100vw, 1152px" width="2367" height="1016" alt="Block diagram of the five stages, fetch to commit, with the two memories above and the forwarding and flush paths drawn below." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1600fr) minmax(0, 1600fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/1000;--cap:1024px">
+<figcaption class="fig__label">Where each block ended up on the chip</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/rv32im-rtl2gds/blocks-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: The layout with each cell colored by block: register file along the top, fetch at the left, multiplier at the bottom right."><img src="../media/p/rv32im-rtl2gds/blocks-1600.webp" srcset="../media/p/rv32im-rtl2gds/blocks-800.webp 800w, ../media/p/rv32im-rtl2gds/blocks-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 568px" width="1600" height="1000" alt="The layout with each cell colored by block: register file along the top, fetch at the left, multiplier at the bottom right." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+              <figure class="fig" style="--ar:1600/1000;--cap:1024px">
+<figcaption class="fig__label">A 64 by 36 µm piece of the layout, up close</figcaption>                <div class="frame">
+<a href="../media/p/rv32im-rtl2gds/wires-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Close-up of rows of transistors under blue horizontal, orange vertical, green horizontal and white vertical metal wires."><img src="../media/p/rv32im-rtl2gds/wires-1600.webp" srcset="../media/p/rv32im-rtl2gds/wires-800.webp 800w, ../media/p/rv32im-rtl2gds/wires-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 568px" width="1600" height="1000" alt="Close-up of rows of transistors under blue horizontal, orange vertical, green horizontal and white vertical metal wires." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1600fr) minmax(0, 1600fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/1000;--cap:1024px">
+<figcaption class="fig__label">Clock after each step of timing changes</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/rv32im-rtl2gds/clock-per-change-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Dot plot of the clock after each step: 52.0 MHz at the start, about 61 with the new multiplier adders, then between 58 and 64, and 62.7 MHz at the end."><img src="../media/p/rv32im-rtl2gds/clock-per-change-1600.webp" srcset="../media/p/rv32im-rtl2gds/clock-per-change-800.webp 800w, ../media/p/rv32im-rtl2gds/clock-per-change-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 568px" width="1600" height="1000" alt="Dot plot of the clock after each step: 52.0 MHz at the start, about 61 with the new multiplier adders, then between 58 and 64, and 62.7 MHz at the end." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+              <figure class="fig" style="--ar:1600/1000;--cap:1024px">
+<figcaption class="fig__label">Faults found by each kind of check</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/rv32im-rtl2gds/planted-faults-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Bar chart of faults found out of 45: property proofs 45, directed tests 40, random programs 29, riscv-formal 24."><img src="../media/p/rv32im-rtl2gds/planted-faults-1600.webp" srcset="../media/p/rv32im-rtl2gds/planted-faults-800.webp 800w, ../media/p/rv32im-rtl2gds/planted-faults-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 568px" width="1600" height="1000" alt="Bar chart of faults found out of 45: property proofs 45, directed tests 40, random programs 29, riscv-formal 24." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+            <div class="figrow figrow--pair" style="--cols:minmax(0, 1600fr) minmax(0, 1600fr);--rw:1152px">
+              <figure class="fig" style="--ar:1600/1000;--cap:1024px">
+<figcaption class="fig__label">What the branch predictor gains and costs</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/rv32im-rtl2gds/predictor-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Bar chart: CoreMark per MHz up 14%, clock down 4%, CoreMark per second up 10%, Dhrystone per second down 1.5%, cell area up 12%."><img src="../media/p/rv32im-rtl2gds/predictor-1600.webp" srcset="../media/p/rv32im-rtl2gds/predictor-800.webp 800w, ../media/p/rv32im-rtl2gds/predictor-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 568px" width="1600" height="1000" alt="Bar chart: CoreMark per MHz up 14%, clock down 4%, CoreMark per second up 10%, Dhrystone per second down 1.5%, cell area up 12%." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+              <figure class="fig" style="--ar:1600/1000;--cap:1024px">
+<figcaption class="fig__label">CoreMark with slower and slower memory</figcaption>                <div class="frame frame--paper">
+<a href="../media/p/rv32im-rtl2gds/memory-latency-1600.webp" target="_blank" rel="noopener" aria-label="Open the full-size image in a new tab: Line plot of CoreMark per MHz against memory latency from 1 to 100 cycles: with the caches it falls slowly from 2.5 to 2.1, without them it drops to nearly zero."><img src="../media/p/rv32im-rtl2gds/memory-latency-1600.webp" srcset="../media/p/rv32im-rtl2gds/memory-latency-800.webp 800w, ../media/p/rv32im-rtl2gds/memory-latency-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 568px" width="1600" height="1000" alt="Line plot of CoreMark per MHz against memory latency from 1 to 100 cycles: with the caches it falls slowly from 2.5 to 2.1, without them it drops to nearly zero." loading="lazy" decoding="async"></a>                </div>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section aria-labelledby="s-limits">
+          <h2 class="h2" id="s-limits">Limits and next steps</h2>
+          <div class="prose">
+<p>The proofs make some assumptions about the memory, and they cover the multiplier and divider at 8 bits. I tested the 32-bit ones against Spike.</p><p>I have not run the FPGA version on a board yet. I want to do that next, on an Arty A7.</p>          </div>
+        </section>
+      </div>
+
+      <aside class="proj-aside" aria-labelledby="built-h">
+        <div class="proj-aside__in">
+          <h2 id="built-h">Built with</h2>
+          <ul class="tags"><li class="tag">SystemVerilog</li><li class="tag">Verilator</li><li class="tag">Spike</li><li class="tag">SymbiYosys</li><li class="tag">riscv-formal</li><li class="tag">LibreLane and OpenROAD</li><li class="tag">SKY130 PDK</li><li class="tag">Vivado</li><li class="tag">Python</li></ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="proj-ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask a question about this project</h2>
+      <p>An AI assistant answers from this site's text. It can be wrong; this page is the source.</p>
+      <div class="askbar">
+        <form class="askbar__form" data-ask-form data-ask-about="RISC-V processor core, from SystemVerilog to chip layout" role="search" aria-label="Ask a question about this project">
+          <span class="askbar__glyph" aria-hidden="true">&gt;_</span>
+          <input class="askbar__input" type="text" name="q" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Ask about this project…" aria-label="Ask about this project">
+          <button class="askbar__send" type="submit">Ask</button>
+        </form>
+        <ul class="askbar__picks" aria-label="Ready questions">
+          <li><button class="askbar__pick" type="button" data-ask-q="On the project &quot;RISC-V processor core, from SystemVerilog to chip layout&quot;, what was Deniz's own part?">What was his part?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the results of the project &quot;RISC-V processor core, from SystemVerilog to chip layout&quot;?">What were the results?</button></li>
+          <li><button class="askbar__pick" type="button" data-ask-q="What are the limits of the project &quot;RISC-V processor core, from SystemVerilog to chip layout&quot;?">What are its limits?</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-nav" aria-label="More projects">
+      <a href="gan-joint-drive.html"><span><span aria-hidden="true">&larr;</span> Previous project</span><b>GaN motor drive board for a robot joint</b></a>
+      <a href="can-ecu-sim.html"><span>Next project <span aria-hidden="true">&rarr;</span></span><b>Simulated two-ECU CAN network on Zephyr</b></a>
+    </nav>
+  </main>
+
+  <footer class="foot">
+  <span>Deniz Gursoy · B.S.E. in electrical engineering, Penn, class of 2028</span>
+  <nav aria-label="Footer">
+    <a href="../index.html">Board</a>
+    <a href="../list.html#projects">Projects</a>
+    <a href="../resume/Deniz_Gursoy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="https://github.com/dcgursoy" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/dgursoy/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:dcgursoy07@gmail.com">dcgursoy07@gmail.com</a>
+  </nav>
+</footer>
+
+</div>
+<button class="ask-fab" type="button" data-ask-open><span aria-hidden="true">&gt;_</span> Ask me anything</button>
+<script src="../data/site.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/ask.js"></script>
+
+</body>
+</html>
